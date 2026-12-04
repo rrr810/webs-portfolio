@@ -102,3 +102,11 @@ The screenshot-inspired effects are deliberately limited to the portfolio, not t
 - **Project photo trail:** move over the small image stack beside the Selected Work heading on wide desktops. The effect is clipped to that pad, capped at five temporary images, and removed after animation. It never covers project links or text; touch/narrow layouts omit the pad.
 
 The **Visual effects on/off** button below the hero saves an independent device preference under `virtech-visual-effects`. It never reads or changes booking/payment storage. Reduced-motion preferences override it automatically, including changes made while the page is open. The animation work is demand-driven through one queued requestAnimationFrame and pauses while the tab is hidden. No new libraries, remote image requests, credentials, or environment settings are introduced.
+
+## Light/dark rocker switch
+
+A small physical-style light switch is available in the portfolio navbar and on case-study pages. It is a native keyboard-operable button with `role="switch"`, the stable accessible name **Light mode**, and `aria-checked` reflecting whether light mode is on. Space/Enter flip it; the rocker animation respects reduced motion.
+
+`theme.js` runs in the head before styles load, restoring the separate `virtech-theme` device preference (`light` / `dark`) before first paint. Without a saved choice it follows the device colour scheme, including live changes. An explicit choice persists across pages/reloads and synchronizes with other open tabs. When storage is blocked it still works in memory; when the script fails the switch remains hidden and the existing dark design remains usable.
+
+`theme.css` adds a warm ivory/olive light palette without inverting project screenshots or depending on remote libraries. Text, navigation, fields, cards, case-study evidence, and the effects layer have matching light treatments. The printable résumé remains white. The original embedded payment card stays dark in either portfolio theme, and `payment.html` loads neither theme asset: checkout markup, styles, handlers, keys, and amounts are unchanged. Theme preference never reads or writes booking data or the effects preference. No environment/database changes are required.

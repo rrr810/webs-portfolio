@@ -20,7 +20,7 @@ app.use(cors());
 app.use(express.json());
 // Only public assets are served. Never expose source code, tests, or database files.
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
-const publicFiles = new Set(['index.html', 'payment.html', 'styles.css', 'portfolio.css', 'makeover.css', 'effects.css', 'effects.js', 'case-study.css', 'script.js', 'portfolio.js', 'profile.jpeg', 'resume.pdf', 'resume.png', 'resume.html', 'work/tea-farm-ledger.html', 'work/virrtech-pos.html', 'work/sokoshamba.html']);
+const publicFiles = new Set(['index.html', 'payment.html', 'styles.css', 'portfolio.css', 'makeover.css', 'effects.css', 'effects.js', 'theme.css', 'theme.js', 'case-study.css', 'script.js', 'portfolio.js', 'profile.jpeg', 'resume.pdf', 'resume.png', 'resume.html', 'work/tea-farm-ledger.html', 'work/virrtech-pos.html', 'work/sokoshamba.html']);
 app.use((req, res, next) => {
   const file = req.path === '/' ? 'index.html' : req.path.slice(1);
   if (['GET', 'HEAD'].includes(req.method) && publicFiles.has(file)) return res.sendFile(path.join(__dirname, file));
