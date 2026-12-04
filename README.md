@@ -59,12 +59,12 @@ Two surrounding safety fixes do not change payment handlers: public file serving
 
 ## Design & content
 
-- Portfolio-only CSS (`portfolio.css`) keeps the original checkout styles isolated.
+- Portfolio-only CSS (`portfolio.css` and `makeover.css`) keeps the original checkout styles isolated. Dedicated case-study pages use `case-study.css`.
 - Liquid-glass navigation, progressive warm section gradients (no scroll hijacking), and a fine-pointer-only hero glow.
 - Reduced-motion support, keyboard navigation, mobile menu state, and form status announcements.
-- Project visuals are original **concept illustrations**, not claimed product screenshots. Replace them with real captures when available. The original `profile.jpeg` is a Virtech monogram, not a portrait.
+- Project visuals are actual **local UI captures** of the referenced repositories, not mockups or claims about production usage. Each case study documents the source commit and capture conditions. The original `profile.jpeg` is a Virtech monogram, not a portrait.
 - Removed unverified percentage bars, numeric business claims, placeholder project links, and testimonials reusing the same image.
-- The résumé link now downloads the existing PDF. Review that PDF yourself for current details before publishing.
+- The résumé is rebuilt as a one-page, text-based PDF plus a responsive HTML version. Its source is `data/resume.json`; the matching `resume.png` is also refreshed. Education is limited to the certificate in the original résumé—no unconfirmed degree, dates, employers, or impact metrics have been added.
 
 ## Tests
 
@@ -74,8 +74,19 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Node tests cover persistence against a temporary local libSQL database, validation, rate limiting, honest configuration failure, protected file serving, and hashes of the unchanged payment/booking boundaries. Browser tests cover desktop/mobile layouts, contact success/failure, navigation, reduced motion, and the original booking redirect. Third-party requests are blocked in browser tests; there are no live Paystack transactions. Real Turso/Vercel credentials must be checked after deployment.
+Node tests cover persistence against a temporary local libSQL database, validation, rate limiting, honest configuration failure, protected file serving, and hashes of the unchanged payment/booking boundaries. Browser tests cover desktop/mobile layouts, contact success/failure, navigation, reduced motion, the original booking redirect, all three case studies, résumé access, and the opt-in payment disclosure. Third-party requests are blocked in browser tests; there are no live Paystack transactions. Real Turso/Vercel credentials must be checked after deployment.
 
 If a compatible Chromium is already installed, optionally set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for browser tests.
 
 Dependencies are installed from the lockfile. Previously tracked `node_modules` are removed from Git and ignored. `npm audit fix` applied compatible updates; the remaining high-severity Nodemailer advisory requires a major upgrade to the separately retained legacy SMTP flow. That upgrade is deliberately not bundled into the payment-preserving refresh.
+
+## Project-led makeover: content maintenance
+
+- `data/projects.json` is the source for homepage project cards and the three `work/*.html` case studies. Run `npm run projects:build` after editing it. The script only replaces the marked project region in `index.html`; it does not rewrite payment or booking markup.
+- `data/resume.json` is the résumé source. Run `npx playwright install chromium`, then `npm run resume:build` to regenerate `resume.html`, `resume.pdf`, and `resume.png`. Generated deliverables are checked in; Vercel does not need a browser or a PDF build step.
+- The PDF has selectable text, links, a single-column layout, and one A4 page. Do not guarantee compatibility with every applicant-tracking system; review it in your target application flow.
+- The original payment showcase is behind a native `<details>` disclosure. Its controls and logic are preserved, but visitors must opt in before seeing live payment buttons. No iframe or embedded third-party checkout is added to project cards.
+- External demo URLs were checked on December 4, 2026. POS is a browser-local simulation; the tea field app is a shared preview; SokoShamba is a live platform. Do not submit real details or place orders just to inspect the work.
+- Capture provenance and the evidence used for résumé/project statements are in `docs/project-evidence.md`. Upstream test files were inspected, not executed or presented as a fresh passing test run.
+
+The résumé and project pages are static public files explicitly included in the Vercel function bundle and server allowlist. No database schema or environment-variable changes are needed for this second pass.

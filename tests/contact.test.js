@@ -104,6 +104,12 @@ test("server exposes public files, not source, databases, or unprotected admin r
     "/portfolio.js",
     "/assets/ledger.svg",
     "/resume.pdf",
+    "/resume.html",
+    "/makeover.css",
+    "/case-study.css",
+    "/work/tea-farm-ledger.html",
+    "/work/virrtech-pos.html",
+    "/work/sokoshamba.html",
   ]) {
     assert.equal((await fetch(base + path)).status, 200, path);
   }
@@ -112,6 +118,8 @@ test("server exposes public files, not source, databases, or unprotected admin r
     "/package.json",
     "/.env",
     "/lib/database.js",
+    "/data/resume.json",
+    "/data/projects.json",
     "/api/admin/bookings",
   ]) {
     assert.equal((await fetch(base + path)).status, 404, path);

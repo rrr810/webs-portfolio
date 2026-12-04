@@ -94,3 +94,52 @@ test("reduced motion removes decorative glow", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".hero-glow")).toBeHidden();
 });
+test("case studies expose evidence and clearly labelled external demos", async ({
+  page,
+}) => {
+  for (const slug of ["tea-farm-ledger", "virrtech-pos", "sokoshamba"]) {
+    await page.goto(`/work/${slug}.html`);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".decision")).toHaveCount(3);
+    await expect(page.locator(".source-links a")).toHaveCount(3);
+    await expect(page.locator(".case-notice")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    expect(
+      await page
+        .locator(".case-figure img")
+        .evaluate((img) => img.complete && img.naturalWidth > 0),
+    ).toBe(true);
+  }
+});
+test("résumé is readable on screen and the downloadable PDF is available", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('.hero-buttons a[href="resume.html"]').click();
+  await expect(page).toHaveURL(/resume.html$/);
+  await expect(
+    page.getByRole("heading", { name: "Ryan Kibichiy Lagat" }),
+  ).toBeVisible();
+  await expect(page.locator(".project")).toHaveCount(3);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const pdf = await page.request.get("/resume.pdf");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
+test("live integration stays opt-in and payment controls are still available", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#payButton")).toBeHidden();
+  await page.locator(".live-integration > summary").click();
+  await expect(page.locator("#payButton")).toBeVisible();
+  // Never click a payment control or invoke a provider SDK in tests.
+});

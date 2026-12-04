@@ -9,7 +9,9 @@
     "dev": "node server.js",
     "start:legacy-webhook": "node webhook-handler.js",
     "test:browser": "playwright test",
-    "db:setup": "node scripts/setup-database.js"
+    "db:setup": "node scripts/setup-database.js",
+    "projects:build": "node scripts/build-projects.js",
+    "resume:build": "node scripts/build-resume.js"
   },
   "keywords": [],
   "author": "",

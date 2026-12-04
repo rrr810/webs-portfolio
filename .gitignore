@@ -27,3 +27,6 @@ build/
 *.db-*
 playwright-report/
 test-results/
+
+# Local tooling
+.venv/
