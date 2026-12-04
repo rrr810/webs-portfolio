@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const projects = require("../data/projects.json");
+const themeSwitch = require("../lib/theme-switch-markup");
 const escape = (text) =>
   String(text).replace(
     /[&<>"']/g,
@@ -46,8 +47,8 @@ fs.writeFileSync("index.html", html);
 fs.mkdirSync("work", { recursive: true });
 for (const p of projects) {
   const next = projects.find((item) => item.slug === p.next);
-  const body = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(p.summary)}"><meta name="theme-color" content="#171817"><title>${escape(p.title)} — Case study / Ryan Lagat</title><link rel="icon" href="../profile.jpeg"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../portfolio.css"><link rel="stylesheet" href="../case-study.css"></head>
-<body class="portfolio case-page"><a class="skip-link" href="#case-main">Skip to case study</a><header class="case-nav"><div class="container"><a class="brand" href="../index.html">r<span>.</span><small>RYAN LAGAT</small></a><nav aria-label="Case study navigation"><a href="../index.html#projects">← All work</a><a href="../resume.html">Résumé ↗</a></nav></div></header>
+  const body = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(p.summary)}"><meta name="theme-color" content="#171817"><title>${escape(p.title)} — Case study / Ryan Lagat</title><script src="../theme.js"></script><link rel="icon" href="../profile.jpeg"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../portfolio.css"><link rel="stylesheet" href="../case-study.css"><link rel="stylesheet" href="../theme.css"></head>
+<body class="portfolio case-page"><a class="skip-link" href="#case-main">Skip to case study</a><header class="case-nav"><div class="container"><a class="brand" href="../index.html">r<span>.</span><small>RYAN LAGAT</small></a><nav aria-label="Case study navigation"><a href="../index.html#projects">← All work</a><a href="../resume.html">Résumé ↗</a>${themeSwitch}</nav></div></header>
 <main id="case-main"><section class="case-hero"><div class="container"><p class="eyebrow">SELECTED WORK / ${p.number} / ${escape(p.category)}</p><h1>${escape(p.title)}<span>${escape(p.headline)}</span></h1><p class="case-intro">${escape(p.summary)}</p><div class="case-actions">${external(p.demo, p.demoLabel, "button-primary")}${external(p.repo, "View source", "button-text")}</div><p class="case-notice">${escape(p.notice)}</p></div></section>
 <figure class="case-figure container"><div class="capture-chrome"><span aria-hidden="true">● ● ●</span><span>ACTUAL PROJECT INTERFACE</span><span>${p.number}</span></div><img src="../assets/screenshots/${p.image}" alt="${escape(p.imageAlt)}" width="1280" height="840"><figcaption>${escape(p.imageNote)}</figcaption></figure>
 <div class="container case-content"><aside class="case-facts"><div><p class="eyebrow">CONTRIBUTION</p><p>${escape(p.role)}</p></div><div><p class="eyebrow">STACK</p>${tags(p.stack)}</div><div><p class="eyebrow">PROJECT STATE</p><p>${escape(p.status)}</p></div><a href="#evidence">Jump to source evidence ↓</a></aside>

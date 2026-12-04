@@ -1,0 +1,519 @@
+/* Portfolio/case-study theme only. Intentionally never loaded by checkout or PDF. */
+html {
+  color-scheme: dark;
+}
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.portfolio .nav-container > .brand {
+  order: 0;
+}
+.portfolio .nav-container > .nav-menu {
+  order: 1;
+  margin-left: auto;
+}
+.portfolio .nav-container > .nav-controls {
+  order: 2;
+}
+.portfolio .navbar {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.theme-switch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 48px;
+  padding: 7px 9px;
+  border: 1px solid #777c6d;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #dddccf, #a8ad9b);
+  box-shadow:
+    inset 0 1px 0 #fff8,
+    0 2px 5px #0004;
+  cursor: pointer;
+  isolation: isolate;
+}
+.theme-switch[hidden] {
+  display: none;
+}
+.theme-switch::before,
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #59604a;
+  box-shadow: 0 1px 0 #fff6;
+}
+.theme-switch::before {
+  top: 5px;
+}
+.theme-switch::after {
+  bottom: 5px;
+}
+.switch-rocker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 24px;
+  height: 34px;
+  padding: 4px 0;
+  border-radius: 3px;
+  border: 1px solid #767d68;
+  color: #535a47;
+  background: linear-gradient(
+    #faf9ee 0%,
+    #d4d8c7 47%,
+    #959e83 53%,
+    #c2c7b3 100%
+  );
+  box-shadow:
+    0 -2px 2px #fff8,
+    0 3px 3px #0005;
+  transform: perspective(100px) rotateX(13deg);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  pointer-events: none;
+}
+.switch-rocker svg {
+  flex-shrink: 0;
+}
+.switch-rocker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  right: 4px;
+  height: 1px;
+  background: #68725655;
+  box-shadow: 0 1px 0 #fff5;
+}
+.switch-sun {
+  opacity: 0.55;
+}
+.switch-moon {
+  opacity: 1;
+}
+.switch-led {
+  position: absolute;
+  right: 3px;
+  top: 5px;
+  width: 3px;
+  height: 3px;
+  background: #60694e;
+  border-radius: 50%;
+}
+.theme-switch[aria-checked="true"] .switch-rocker {
+  transform: perspective(100px) rotateX(-13deg);
+  background: linear-gradient(
+    #e8e8dc 0%,
+    #fdfbef 47%,
+    #a2a88e 53%,
+    #d6d9c6 100%
+  );
+  box-shadow:
+    0 -1px 2px #fff8,
+    0 2px 2px #0003;
+}
+.theme-switch[aria-checked="true"] .switch-led {
+  background: #e1783e;
+  box-shadow: 0 0 5px #c3612677;
+}
+.theme-switch[aria-checked="true"] .switch-sun {
+  opacity: 1;
+  color: #92471e;
+}
+.theme-switch[aria-checked="true"] .switch-moon {
+  opacity: 0.45;
+}
+.case-nav nav {
+  align-items: center;
+}
+/* Warm, paper-like light mode. Images remain true to their original colours. */
+html[data-theme="light"] {
+  color-scheme: light;
+  background: #f5f3eb;
+}
+html[data-theme="light"] body.portfolio {
+  --background-base: #f5f3eb;
+  --background-section: #eeeee4;
+  --background-card: #fffdf7;
+  --background-elevated: #fffdf7;
+  --text-primary: #252b22;
+  --text-secondary: #555f4d;
+  --text-muted: #626a58;
+  --text-dark: #252b22;
+  --primary-color: #a54d25;
+  --primary-hover: #8f3c19;
+  --primary-glow: #a54d2526;
+  --accent-color: #a54d25;
+  --divider-color: #cdd1c1;
+  --glass-background: #fffdf7d9;
+  --glass-border: #4b59352b;
+  background: #f5f3eb;
+  color: #252b22;
+}
+html[data-theme="light"] .portfolio :focus-visible {
+  outline-color: #a54d25;
+}
+html[data-theme="light"] .portfolio .navbar,
+html[data-theme="light"] .portfolio.effects-active .navbar {
+  background: linear-gradient(120deg, #fffef8d9, #f0f1e5e8);
+  border-color: #75835b40;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 30px #35432612;
+}
+html[data-theme="light"] .portfolio .nav-menu a {
+  color: #4d5844;
+}
+html[data-theme="light"] .portfolio .nav-menu a:hover {
+  color: #93441e;
+}
+html[data-theme="light"] .portfolio .nav-menu .nav-contact {
+  background: #303c2b;
+  color: #fffdf5;
+}
+html[data-theme="light"] .portfolio .bar {
+  background: #34402c;
+}
+html[data-theme="light"] .portfolio .nav-menu.active {
+  background: #faf9f0;
+  border-color: #75835b44;
+}
+html[data-theme="light"] .portfolio .brand > span {
+  color: #a54d25;
+}
+html[data-theme="light"] .portfolio h1,
+html[data-theme="light"] .portfolio h2,
+html[data-theme="light"] .portfolio h3 {
+  color: #252b22;
+}
+html[data-theme="light"] .portfolio h1 em,
+html[data-theme="light"] .portfolio h2 em,
+html[data-theme="light"] .portfolio .about-signature {
+  color: #a54d25;
+}
+html[data-theme="light"] .portfolio h2 span,
+html[data-theme="light"] .case-page h1 > span {
+  color: #657158;
+}
+html[data-theme="light"] .portfolio .eyebrow,
+html[data-theme="light"] .portfolio .work-body .eyebrow {
+  color: #606b52;
+}
+html[data-theme="light"] .portfolio .hero-description,
+html[data-theme="light"] .portfolio .section-heading > p,
+html[data-theme="light"] .portfolio .about-copy p,
+html[data-theme="light"] .portfolio .toolkit-card p,
+html[data-theme="light"] .portfolio .toolkit-note,
+html[data-theme="light"] .portfolio .all-work div > p:last-child,
+html[data-theme="light"] .portfolio .resume-path p,
+html[data-theme="light"] .portfolio .about-signature span,
+html[data-theme="light"] .portfolio .contact-layout > div > p:not(.eyebrow),
+html[data-theme="light"] .portfolio .privacy-note,
+html[data-theme="light"] .portfolio .site-footer p {
+  color: #555f4d;
+}
+html[data-theme="light"] .portfolio .hero-footnote,
+html[data-theme="light"] .portfolio .hero-bottom {
+  color: #606b52;
+  border-color: #6e7a522f;
+}
+html[data-theme="light"] .portfolio .hero-footnote span + span {
+  border-color: #82916a66;
+}
+html[data-theme="light"] .portfolio .button-primary {
+  background: #af5127;
+  border-color: #af5127;
+  color: #fffaf2 !important;
+}
+html[data-theme="light"] .portfolio .button-primary:hover {
+  background: #93421e;
+}
+html[data-theme="light"] .portfolio .button-text:hover,
+html[data-theme="light"] .portfolio .toolkit-note a,
+html[data-theme="light"] .portfolio .toolkit-number,
+html[data-theme="light"] .portfolio .all-work > span,
+html[data-theme="light"] .portfolio .resume-path a,
+html[data-theme="light"] .portfolio .disclosure-plus {
+  color: #98451e;
+}
+html[data-theme="light"] .portfolio .status-dot {
+  background: #58713d;
+}
+html[data-theme="light"] .portfolio .engineering-card {
+  background: linear-gradient(145deg, #eeefe0, #e1e6d1);
+  border-color: #7d8d5d4d;
+  box-shadow: 0 20px 60px #40502713;
+}
+html[data-theme="light"] .portfolio .engineering-card-top,
+html[data-theme="light"] .portfolio .engineering-card-top > span:last-child,
+html[data-theme="light"] .portfolio .engineering-card-copy .eyebrow,
+html[data-theme="light"] .portfolio .engineering-card-bottom {
+  color: #556247;
+}
+html[data-theme="light"] .portfolio .engineering-card-copy > p:nth-child(2) {
+  color: #566047;
+}
+html[data-theme="light"] .portfolio .engineering-card-copy strong {
+  color: #2e3b27;
+}
+html[data-theme="light"] .portfolio .engineering-signals span {
+  background: #fffdf366;
+  border-color: #71845244;
+  color: #4a5e36;
+}
+html[data-theme="light"] .portfolio .engineering-card-bottom {
+  border-color: #71845233;
+}
+html[data-theme="light"] .portfolio .work-card,
+html[data-theme="light"] .portfolio .resume-path,
+html[data-theme="light"] .portfolio .about-section,
+html[data-theme="light"] .portfolio .contact-section,
+html[data-theme="light"] .portfolio .payment-showcase,
+html[data-theme="light"] .portfolio .site-footer {
+  border-color: #6e7a522f;
+}
+html[data-theme="light"] .portfolio .about-section {
+  background: #8fa36b08;
+}
+html[data-theme="light"] .portfolio .toolkit-card,
+html[data-theme="light"] .portfolio .all-work {
+  background: #fffef64d;
+  border-color: #6e7a5233;
+}
+html[data-theme="light"] .portfolio .product-capture {
+  background: #e4ead8;
+  border-color: #70845244;
+  box-shadow: 0 15px 40px #36472315;
+}
+html[data-theme="light"] .portfolio .product-capture.lavender {
+  background: #e5e3ed;
+}
+html[data-theme="light"] .portfolio .product-capture.gold {
+  background: #e9e9d4;
+}
+html[data-theme="light"] .portfolio .capture-chrome,
+html[data-theme="light"] .portfolio .capture-caption {
+  color: #4e5b40;
+}
+html[data-theme="light"] .portfolio .work-body > p.project-thesis {
+  color: #35432b;
+}
+html[data-theme="light"]
+  .portfolio
+  .work-body
+  > p:not(.eyebrow):not(.project-thesis):not(.project-status) {
+  color: #56624b;
+}
+html[data-theme="light"] .portfolio .work-body > p.project-status {
+  color: #4c603b;
+}
+html[data-theme="light"] .portfolio .tool-tags span {
+  border-color: #71845244;
+  color: #4d5c40;
+  background: #fffdf533;
+}
+html[data-theme="light"] .portfolio .case-link {
+  color: #314425 !important;
+  border-color: #70845266;
+}
+html[data-theme="light"] .portfolio .demo-link {
+  color: #97461f !important;
+}
+html[data-theme="light"] .portfolio .resume-download,
+html[data-theme="light"] .portfolio .contact-phone {
+  color: #556348 !important;
+}
+html[data-theme="light"] .portfolio .contact-socials a:hover {
+  color: #97461f;
+}
+html[data-theme="light"] .portfolio .message-form label,
+html[data-theme="light"] .portfolio #booking label {
+  color: #3b4931;
+}
+html[data-theme="light"] .portfolio .message-form input,
+html[data-theme="light"] .portfolio .message-form textarea,
+html[data-theme="light"] .portfolio #booking input,
+html[data-theme="light"] .portfolio #booking select,
+html[data-theme="light"] .portfolio #booking textarea {
+  background: #fffdf8;
+  border-color: #b9c2aa;
+  color: #273621;
+}
+html[data-theme="light"] .portfolio .message-form input::placeholder,
+html[data-theme="light"] .portfolio .message-form textarea::placeholder,
+html[data-theme="light"] .portfolio #booking input::placeholder,
+html[data-theme="light"] .portfolio #booking textarea::placeholder {
+  color: #66715b;
+}
+html[data-theme="light"] .portfolio #booking .booking-form {
+  background: #fbfaf1;
+  border-color: #8b9a7055;
+}
+html[data-theme="light"] .portfolio #booking > .container > p {
+  color: #56624b;
+}
+html[data-theme="light"] .portfolio #contact-status[data-state="error"] {
+  color: #a03622;
+}
+html[data-theme="light"] .portfolio #contact-status[data-state="success"] {
+  color: #35622b;
+}
+html[data-theme="light"] .portfolio .payment-notice,
+html[data-theme="light"] .portfolio .live-integration > summary small {
+  color: #5d644f;
+}
+html[data-theme="light"] .portfolio .live-integration {
+  background: #fffdf64d;
+  border-color: #6e7a523d;
+}
+/* Keep the embedded legacy payment component dark and unchanged in either theme. */
+.portfolio #payment-showcase .payment-showcase-grid {
+  color-scheme: dark;
+  --background-base: #171817;
+  --background-section: #1d1e1c;
+  --background-card: #222320;
+  --text-primary: #f0eee7;
+  --text-secondary: #aaa9a0;
+  --text-muted: #aaa9a0;
+  --primary-color: #ee945d;
+  --primary-hover: #ffad79;
+  --glass-background: rgba(34, 35, 32, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  color: #f0eee7;
+}
+html[data-theme="light"]
+  .portfolio
+  #payment-showcase
+  .payment-showcase-grid
+  h3 {
+  color: #f0eee7;
+}
+/* Effects adapt instead of being inverted. */
+html[data-theme="light"] .portfolio .effects-toggle {
+  background: #eaeddd;
+  border-color: #8a9a6e66;
+  color: #455735;
+}
+html[data-theme="light"]
+  .portfolio
+  .effects-toggle[aria-pressed="true"]
+  .effects-indicator {
+  background: #527232;
+}
+html[data-theme="light"] .portfolio .photo-trail-pad {
+  background: #e8ebdb88;
+  border-color: #7d8d5d44;
+}
+html[data-theme="light"] .portfolio .photo-trail-hint {
+  color: #53673f;
+}
+html[data-theme="light"] .portfolio .hero-field {
+  background-image: radial-gradient(circle, #58733d 1px, transparent 1.1px);
+}
+html[data-theme="light"] .portfolio .hero-glow {
+  background: radial-gradient(
+    520px circle at var(--light-x, 65%) var(--light-y, 40%),
+    #ffc17636,
+    #8ca86610 55%,
+    transparent 78%
+  );
+}
+html[data-theme="light"] .portfolio .pond-ripple {
+  border-color: #91704999;
+  box-shadow: 0 0 22px #b8883310;
+}
+html[data-theme="light"] .portfolio .pond-ripple::before {
+  border-color: #91704966;
+}
+html[data-theme="light"] .portfolio .pond-ripple::after {
+  border-color: #52733266;
+}
+/* Matching case-study theme, including pinned source cards and the next project. */
+html[data-theme="light"] .case-page .case-nav {
+  background: #f5f3eb;
+  border-color: #6e7a5233;
+}
+html[data-theme="light"] .case-page .case-intro,
+html[data-theme="light"] .case-page .case-notice,
+html[data-theme="light"] .case-page .case-facts p:not(.eyebrow),
+html[data-theme="light"] .case-page .case-story p,
+html[data-theme="light"] .case-page .walkthrough li,
+html[data-theme="light"] .case-page .case-figure figcaption {
+  color: #536049;
+}
+html[data-theme="light"] .case-page .case-figure .capture-chrome {
+  background: #e6eadc;
+  color: #455738;
+  border-color: #82936a55;
+}
+html[data-theme="light"] .case-page .case-figure > img,
+html[data-theme="light"] .case-page .case-story > section,
+html[data-theme="light"] .case-page .case-facts > div {
+  border-color: #82936a44;
+}
+html[data-theme="light"] .case-page .case-facts .eyebrow,
+html[data-theme="light"] .case-page .case-facts > a,
+html[data-theme="light"] .case-page .decision > span,
+html[data-theme="light"] .case-page .walkthrough li::before,
+html[data-theme="light"] .case-page .case-next h2 > span {
+  color: #93461e;
+}
+html[data-theme="light"] .case-page .source-links > a,
+html[data-theme="light"] .case-page .scope-note {
+  border-color: #82936a55;
+  background: #fffdf566;
+}
+html[data-theme="light"] .case-page .source-links h3 {
+  color: #354c28;
+}
+html[data-theme="light"] .case-page .source-links code {
+  color: #586f43;
+}
+@media (max-width: 1000px) {
+  .portfolio .nav-controls {
+    gap: 8px;
+  }
+  .portfolio .nav-menu {
+    gap: 16px;
+  }
+}
+@media (max-width: 768px) {
+  .portfolio .navbar {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .portfolio .nav-controls {
+    gap: 8px;
+    margin-left: auto;
+  }
+  .portfolio .nav-menu {
+    margin-left: 0;
+  }
+  .case-nav nav {
+    gap: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch-rocker {
+    transition: none;
+  }
+}
+html[data-theme="light"] .portfolio #booking .submit-button {
+  background: #af5127;
+  color: #fffaf2;
+}

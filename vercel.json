@@ -21,7 +21,9 @@
           "case-study.css",
           "work/**",
           "effects.css",
-          "effects.js"
+          "effects.js",
+          "theme.css",
+          "theme.js"
         ]
       }
     },
