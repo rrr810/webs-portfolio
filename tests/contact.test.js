@@ -106,6 +106,8 @@ test("server exposes public files, not source, databases, or unprotected admin r
     "/resume.pdf",
     "/resume.html",
     "/makeover.css",
+    "/effects.css",
+    "/effects.js",
     "/case-study.css",
     "/work/tea-farm-ledger.html",
     "/work/virrtech-pos.html",
