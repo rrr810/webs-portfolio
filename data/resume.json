@@ -1,0 +1,66 @@
+{
+  "name": "Ryan Kibichiy Lagat",
+  "title": "Full-Stack Developer",
+  "focus": "Offline-first web applications · Business workflows · Agricultural technology",
+  "location": "Kenya",
+  "email": "ryanlagat752@gmail.com",
+  "phone": "+254 740 793 959",
+  "portfolio": "https://webs-portfolio-delta.vercel.app/",
+  "github": "https://github.com/rrr810",
+  "commandCentre": "https://github-command-centre.vercel.app/",
+  "summary": "Full-stack developer and Virtech founder building practical web applications for field operations, retail, and agricultural commerce. Project work spans React and TypeScript interfaces, offline data capture with IndexedDB, Node.js APIs, relational data, and testable business rules. Focused on making complex workflows usable and their state transitions explicit.",
+  "skills": [
+    [
+      "Languages & interfaces",
+      "TypeScript, JavaScript, React, HTML, CSS, responsive UI"
+    ],
+    [
+      "Backend & data",
+      "Node.js, Fastify, Express, PostgreSQL, Supabase, Turso / libSQL, REST APIs"
+    ],
+    [
+      "Offline & delivery",
+      "IndexedDB, Dexie, service workers, PWAs, Git, GitHub, Vite, Vercel"
+    ],
+    [
+      "Quality & domain work",
+      "Vitest, node:test, Playwright, money and inventory rules, sync states"
+    ]
+  ],
+  "projects": [
+    {
+      "name": "Tea Farm Ledger",
+      "type": "Independent engineering project · TypeScript / React / Fastify / PostgreSQL",
+      "url": "https://github.com/rrr810/tea-farm-ledger",
+      "demo": "https://tea-farm-ledger.vercel.app/",
+      "bullets": [
+        "Built a supervisor PWA for daily tea-picking records, using Dexie/IndexedDB for offline capture and explicit day-completion and sync workflows.",
+        "Implemented shared payroll rules for effective rates, integer-based money calculations, weekly locking, and auditable corrections; connected supervisor and admin workflows through a Fastify API.",
+        "Added domain and integration tests covering payroll, synchronization, worker identity, and field-entry flows. Phase 1 records payroll; it does not transfer money."
+      ]
+    },
+    {
+      "name": "VirrTech Duka POS",
+      "type": "Independent prototype · JavaScript / IndexedDB / Service Worker / ZXing",
+      "url": "https://github.com/rrr810/virrtech-pos",
+      "demo": "https://rrr810.github.io/virrtech-pos/",
+      "bullets": [
+        "Developed an installable, offline-first retail prototype with a local catalogue, stock movements, sales history, printable receipts, and reporting.",
+        "Designed checkout and return rules with integer-shilling arithmetic, stock validation, idempotency keys, and refunds constrained to the original sale; payments are explicitly simulated.",
+        "Integrated native barcode detection with a bundled ZXing fallback and manual-entry recovery; included automated checks for money, stock, checkout, refunds, and scanner-related logic."
+      ]
+    },
+    {
+      "name": "SokoShamba",
+      "type": "Independent web platform · JavaScript / Supabase / Node.js APIs / Vercel",
+      "url": "https://github.com/rrr810/sokoshamba-by-virrtech-group-",
+      "demo": "https://sokoshamba-by-virrtech-group.vercel.app/",
+      "bullets": [
+        "Built Kenyan-focused marketplace and seller interfaces alongside farm-planning, advisory, and production-cost tools.",
+        "Organized authentication, catalogue, cart, and farm state around Supabase-backed data; implemented server-side endpoints for order, delivery, and payment-provider workflows."
+      ]
+    }
+  ],
+  "experience": "Founder & Developer, Virtech — independent product development across agricultural and retail workflows, from interface design and domain modeling to backend integration and deployment.",
+  "education": "Software Engineering Certificate — Eldohub"
+}

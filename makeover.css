@@ -1,0 +1,437 @@
+/* Evidence-led second pass. Kept separate from all checkout styles. */
+.portfolio .hero {
+  padding-top: 175px;
+  background: radial-gradient(ellipse at 80% 40%, #84926a08, transparent 60%);
+}
+.portfolio .hero-layout {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 70px;
+}
+.portfolio .hero h1 {
+  font-size: clamp(46px, 4.7vw, 68px);
+  letter-spacing: -3px;
+}
+.portfolio .hero-footnote {
+  margin-top: 34px;
+}
+.engineering-card {
+  min-width: 0;
+  padding: 16px;
+  background: linear-gradient(145deg, #2c2f26, #20221d);
+  border: 1px solid #aeb79230;
+  border-radius: 12px;
+  box-shadow: 0 25px 65px #0003;
+  transform: rotate(1deg);
+}
+.engineering-card-top {
+  display: flex;
+  align-items: center;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: #c1c8b0;
+  padding: 4px 2px 17px;
+}
+.engineering-card-top > span:last-child {
+  margin-left: auto;
+  color: #9b9f8d;
+}
+.hero-project-shot {
+  display: block;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d7dfb322;
+  background: #e6e8d7;
+}
+.hero-project-shot > img {
+  display: block;
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  object-position: top;
+}
+.hero-project-shot > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 12px;
+  background: #1e3329;
+  color: #edf1df;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.hero-project-shot > span > span {
+  color: #d6c294;
+}
+.engineering-card-copy {
+  padding: 24px 7px 20px;
+}
+.engineering-card-copy .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: #b9bfaa;
+}
+.engineering-card-copy > p:nth-child(2) {
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.5px;
+  color: #c5c8bb;
+  margin: 12px 0 18px;
+}
+.engineering-card-copy strong {
+  font-weight: 400;
+  color: #eeeee5;
+}
+.engineering-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.engineering-signals span {
+  font-size: 8px;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: #aeb7920c;
+  border: 1px solid #aeb79226;
+  color: #c6cbb7;
+}
+.engineering-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 5px 0;
+  border-top: 1px solid #ffffff10;
+  font-size: 8px;
+  color: #9ea58e;
+}
+.portfolio .hero-bottom {
+  margin-top: 65px;
+}
+.portfolio .work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.portfolio .work-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 52px;
+  padding: 40px 0;
+  border-bottom: 1px solid #ffffff17;
+  align-items: center;
+}
+.portfolio .work-card:first-child {
+  padding-top: 0;
+}
+.portfolio .work-card:nth-child(even) .project-art {
+  order: 2;
+}
+.portfolio .work-card:nth-child(even) .work-body {
+  order: 1;
+}
+.portfolio .product-capture {
+  border: 1px solid #ffffff1b;
+  border-radius: 9px;
+  box-shadow: 0 15px 40px #0002;
+  background: #262b23;
+  position: relative;
+}
+.portfolio .product-capture.lavender {
+  background: #2b2935;
+}
+.portfolio .product-capture.gold {
+  background: #2c3022;
+}
+.capture-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 8px;
+  color: #c9cbbb;
+  letter-spacing: 0.8px;
+  background: #ffffff03;
+}
+.window-dots {
+  font-size: 7px;
+  letter-spacing: 3px;
+  opacity: 0.45;
+}
+.portfolio .product-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280/840;
+  object-fit: cover;
+  object-position: top;
+  max-height: none;
+}
+.capture-caption {
+  display: block;
+  padding: 10px 14px;
+  font-size: 7px;
+  letter-spacing: 1.2px;
+  color: #b6baa7;
+}
+.portfolio .work-body {
+  padding: 0;
+}
+.portfolio .work-body h3 {
+  font-size: 31px;
+  letter-spacing: -1px;
+  margin: 10px 0 8px;
+}
+.portfolio .work-body > p.project-thesis {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #dfdfd4;
+  letter-spacing: -0.2px;
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+.portfolio
+  .work-body
+  > p:not(.eyebrow):not(.project-thesis):not(.project-status) {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #b0b1a4;
+  margin-bottom: 19px;
+}
+.portfolio .work-body .tool-tags {
+  margin-top: 16px;
+}
+.project-actions {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin-top: 26px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.case-link {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid #e6d9c744;
+  padding-bottom: 5px;
+  color: #f3f0e5 !important;
+}
+.case-link:hover {
+  border-color: #ee945d;
+  color: #ee945d !important;
+}
+.demo-link {
+  color: #d5af8f !important;
+  font-size: 10px;
+}
+.portfolio .work-body > p.project-status {
+  font-size: 9px;
+  color: #a8ae99;
+  margin: 18px 0 0;
+}
+.project-status .status-dot {
+  width: 4px;
+  height: 4px;
+  margin-right: 7px;
+}
+.portfolio .all-work {
+  margin-top: 30px;
+}
+.resume-path {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-top: 1px solid #ffffff16;
+  margin-top: 36px;
+  padding-top: 22px;
+}
+.resume-path p {
+  font-size: 11px;
+  color: #b4b6a7;
+  max-width: 300px;
+  margin: 0;
+}
+.resume-path a {
+  font-size: 11px;
+  color: #ee945d;
+  white-space: nowrap;
+}
+.portfolio .resume-link {
+  margin-top: 26px;
+}
+.resume-download {
+  display: block;
+  margin-top: 12px;
+  font-size: 10px;
+  color: #b9bbaa !important;
+}
+.live-integration {
+  max-width: 100%;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  background: #ffffff02;
+  padding: 0 24px;
+}
+.live-integration > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+}
+.live-integration > summary::-webkit-details-marker {
+  display: none;
+}
+.live-integration > summary strong {
+  font-size: 14px;
+  font-weight: 400;
+  display: block;
+}
+.live-integration > summary small {
+  display: block;
+  margin-top: 5px;
+  color: #aaa99b;
+  font-size: 10px;
+}
+.disclosure-plus {
+  font-size: 25px;
+  color: #ee945d;
+  line-height: 1;
+}
+.live-integration[open] .disclosure-plus {
+  transform: rotate(45deg);
+}
+.live-integration .payment-showcase-grid {
+  margin: 0 0 24px;
+}
+.portfolio .payment-showcase {
+  padding: 55px 0;
+}
+@media (max-width: 1000px) {
+  .portfolio .hero-layout {
+    gap: 35px;
+  }
+  .portfolio .hero h1 {
+    font-size: 49px;
+  }
+  .hero-project-shot > img {
+    height: 210px;
+  }
+  .portfolio .work-card {
+    gap: 30px;
+  }
+  .portfolio .work-body h3 {
+    font-size: 27px;
+  }
+  .portfolio .nav-menu {
+    gap: 18px;
+  }
+  .portfolio .nav-menu a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 768px) {
+  .portfolio .hero {
+    padding-top: 135px;
+  }
+  .portfolio .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .portfolio .hero h1 {
+    font-size: clamp(40px, 8vw, 59px);
+    letter-spacing: -2px;
+  }
+  .engineering-card {
+    transform: none;
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+  }
+  .hero-project-shot > img {
+    height: auto;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+  }
+  .engineering-card-copy {
+    padding: 20px 5px;
+  }
+  .engineering-card-copy > p:nth-child(2) {
+    font-size: 21px;
+  }
+  .portfolio .hero-bottom {
+    margin-top: 45px;
+  }
+  .portfolio .work-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 34px 0;
+  }
+  .portfolio .work-card:nth-child(even) .project-art,
+  .portfolio .work-card:nth-child(even) .work-body {
+    order: initial;
+  }
+  .portfolio .work-body h3 {
+    font-size: 29px;
+  }
+  .portfolio .work-body > p.project-thesis {
+    font-size: 17px;
+    max-width: none;
+  }
+  .portfolio
+    .work-body
+    > p:not(.eyebrow):not(.project-thesis):not(.project-status) {
+    font-size: 13px;
+  }
+  .portfolio .work-body > p.project-status {
+    font-size: 10px;
+  }
+  .capture-chrome {
+    font-size: 7px;
+    padding: 11px;
+  }
+  .capture-caption {
+    font-size: 7px;
+    padding: 10px 11px;
+  }
+  .resume-path {
+    align-items: flex-start;
+  }
+  .resume-path p {
+    max-width: 200px;
+  }
+  .portfolio .nav-menu a {
+    font-size: 14px;
+  }
+  .live-integration {
+    padding: 0 17px;
+  }
+  .live-integration > summary strong {
+    font-size: 13px;
+  }
+  .live-integration > summary small {
+    font-size: 9px;
+  }
+  .portfolio .payment-showcase h2 {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .engineering-card {
+    transform: none;
+  }
+}
+/* Stop native select min-content sizing from widening the existing booking grid
+   on narrow phones; no field, handler, amount, or checkout styling changes. */
+.portfolio #booking .booking-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.portfolio #booking .form-group {
+  min-width: 0;
+}
+.portfolio #booking select {
+  max-width: 100%;
+}

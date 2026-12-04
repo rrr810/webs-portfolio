@@ -1,0 +1,193 @@
+[
+  {
+    "slug": "tea-farm-ledger",
+    "number": "01",
+    "title": "Tea Farm Ledger",
+    "category": "Field operations / Offline-first PWA",
+    "headline": "Field records that don’t depend on a signal.",
+    "summary": "An offline-first picking register and weekly payroll workflow for Kenyan tea farms. Built around the hard parts: sync, decimal-safe records, and corrections after a week is locked.",
+    "repo": "https://github.com/rrr810/tea-farm-ledger",
+    "commit": "48402acdf115fad1825eeaee753153e138cc1ffd",
+    "demo": "https://tea-farm-ledger.vercel.app/",
+    "demoLabel": "Open field app",
+    "status": "Field-app preview",
+    "notice": "Explore the interface without entering real worker details. This is a shared preview, not an isolated portfolio sandbox. Preview storage may be ephemeral; SMS is mocked by default and Phase 1 does not move money.",
+    "image": "tea-ledger.jpg",
+    "imageAlt": "Tea Farm Ledger supervisor interface showing the daily picking sheet and empty worker register",
+    "imageNote": "Actual supervisor UI, captured locally from the referenced source. Empty register; no personal worker records or live backend connected.",
+    "accent": "sage",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Dexie / IndexedDB",
+      "Fastify",
+      "PostgreSQL",
+      "Vitest"
+    ],
+    "problem": "A picking register needs to stay useful in the field without reliable internet. Daily records must reach the office without partial-day uploads or late edits silently changing a finalized payroll week.",
+    "role": "Independent project — product workflow, supervisor interface, API, and payroll/domain implementation.",
+    "decisions": [
+      {
+        "title": "Keep capture local; make sync explicit.",
+        "text": "A React supervisor PWA uses Dexie and IndexedDB for local records. Pending uploads and a Done-for-the-day step separate field entry from a completed day ready to sync."
+      },
+      {
+        "title": "Treat payroll as domain logic, not UI arithmetic.",
+        "text": "Shared TypeScript rules model dates in Africa/Nairobi, effective rates, integer-based money calculations, weekly locks, and explicit corrections."
+      },
+      {
+        "title": "Give the owner a traceable workflow.",
+        "text": "A Fastify API and PostgreSQL-backed admin workflow cover workers, payroll reports, conflicts, and audit history. PGlite provides an explicitly ephemeral development fallback."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Supervisor application",
+        "path": "apps/supervisor-pwa/src/App.tsx",
+        "detail": "Local capture, day completion, sync, and worker workflows."
+      },
+      {
+        "title": "Shared domain rules",
+        "path": "packages/core/src",
+        "detail": "Payroll, money, dates, validation, and employment rules."
+      },
+      {
+        "title": "Test coverage in source",
+        "path": "tests",
+        "detail": "Payroll, sync, offline behavior, worker identity, and supervisor flows. Presence of tests is verified; this portfolio does not claim a fresh upstream test run."
+      }
+    ],
+    "walkthrough": [
+      "Open the field app and inspect the daily picking sheet.",
+      "Notice the completion and sync states, including the Saturday finalization step.",
+      "Read the case-study evidence for payroll and correction rules; avoid creating records in the shared preview."
+    ],
+    "boundary": "Phase 1 is a field-record and payroll-record system, not a money-transfer service. No adoption, savings, or production reliability metrics are claimed.",
+    "next": "virrtech-pos"
+  },
+  {
+    "slug": "virrtech-pos",
+    "number": "02",
+    "title": "VirrTech Duka POS",
+    "category": "Retail systems / Browser-based prototype",
+    "headline": "A shop’s daily workflow, built for the browser.",
+    "summary": "A mobile-first point-of-sale prototype with local inventory, barcode scanning, simulated checkout, receipts, and constrained returns. All shop data stays in the browser.",
+    "repo": "https://github.com/rrr810/virrtech-pos",
+    "commit": "44b810417d1f3811125a3d3b837e17e4e9d2934e",
+    "demo": "https://rrr810.github.io/virrtech-pos/",
+    "demoLabel": "Try the POS demo",
+    "status": "Interactive / Simulated payments",
+    "notice": "Safe to explore with the supplied demo products. Payments are on-screen simulations; no real money moves. Data is stored in this browser. This prototype is not KRA eTIMS certified.",
+    "image": "virrtech-pos.jpg",
+    "imageAlt": "VirrTech Duka POS interface with seeded demo products, register navigation, and shopping cart",
+    "imageNote": "Actual register UI captured locally from the referenced source, using the project’s built-in fictional demo catalogue.",
+    "accent": "lavender",
+    "stack": [
+      "JavaScript",
+      "IndexedDB",
+      "Service worker",
+      "ZXing",
+      "PWA",
+      "node:test"
+    ],
+    "problem": "A small shop needs quick sales and consistent stock records on a phone. The interesting engineering is not the product grid: it is handling offline state, duplicate checkout, scanner fallbacks, and returns without corrupting inventory.",
+    "role": "Independent project — browser application, retail domain rules, offline storage, and prototype checkout workflows.",
+    "decisions": [
+      {
+        "title": "Make the browser a useful working environment.",
+        "text": "IndexedDB stores products, sales, and stock movements locally. A service worker makes the interface installable and usable offline, without implying a cloud backup."
+      },
+      {
+        "title": "Model a sale as a stateful transaction.",
+        "text": "Integer-shilling calculations, stock validation, and idempotency keys protect the simulated checkout flow. Line-level returns are capped at the original sale and restore stock through explicit movements."
+      },
+      {
+        "title": "Handle the hardware you don’t control.",
+        "text": "Scanning prefers native BarcodeDetector support, falls back to a bundled ZXing decoder, and retains manual entry when camera permission or browser support is unavailable."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Retail domain implementation",
+        "path": "src/core",
+        "detail": "Product, cart, checkout, inventory, and reporting logic."
+      },
+      {
+        "title": "Offline application shell",
+        "path": "sw.js",
+        "detail": "Local caching for the installable browser prototype."
+      },
+      {
+        "title": "Business-rule tests",
+        "path": "tests",
+        "detail": "Source includes checks for money, stock, checkout, refunds, barcode handling, and static wiring. Upstream tests have not been rerun for this portfolio."
+      }
+    ],
+    "walkthrough": [
+      "Open the POS and add a few supplied demo products to the cart.",
+      "Explore a simulated sale, its receipt, and the stock movement history. No payment credentials are needed.",
+      "Try the dashboard and return workflow. Reset the local demo catalogue in Settings when finished."
+    ],
+    "boundary": "An offline-first prototype, not a payment processor or a certified tax system. No live M-Pesa/card integrations are claimed for this project.",
+    "next": "sokoshamba"
+  },
+  {
+    "slug": "sokoshamba",
+    "number": "03",
+    "title": "SokoShamba",
+    "category": "Agricultural commerce / Web platform",
+    "headline": "Connecting agricultural tools with marketplace workflows.",
+    "summary": "A Kenyan-focused agricultural web platform combining produce discovery, seller workflows, farm planning, and cost-calculation tools, with Supabase-backed data and server-side API endpoints.",
+    "repo": "https://github.com/rrr810/sokoshamba-by-virrtech-group-",
+    "commit": "43e18e4ca28915d626ad59147064b2ed4152abea",
+    "demo": "https://sokoshamba-by-virrtech-group.vercel.app/",
+    "demoLabel": "Visit live platform",
+    "status": "Live site / Browse only",
+    "notice": "This is the live platform, not a sandbox. Browse the marketplace or farm tools; do not place orders, submit personal information, or enter checkout unless you intend to use the real service.",
+    "image": "sokoshamba.jpg",
+    "imageAlt": "SokoShamba homepage with agricultural imagery, marketplace navigation, and farm-tool entry points",
+    "imageNote": "Actual homepage UI captured locally from the referenced source with no live backend connected. Text inside the product screenshot is interface copy, not independently verified business performance.",
+    "accent": "gold",
+    "stack": ["JavaScript", "HTML / CSS", "Supabase", "Node.js APIs", "Vercel"],
+    "problem": "Agricultural commerce spans more than a catalogue: buyers need discovery, sellers need manageable listings, and farmers need planning and cost tools. These journeys need a coherent interface without placing privileged backend work in the browser.",
+    "role": "Independent project under VirrTech — marketplace interface, agricultural tools, and backend integration work.",
+    "decisions": [
+      {
+        "title": "Design around distinct user journeys.",
+        "text": "The site separates marketplace browsing, product pages, seller tools, farm planning, and a production-cost calculator rather than forcing every user through one generic dashboard."
+      },
+      {
+        "title": "Connect browser workflows to structured data.",
+        "text": "Client modules organize authentication, catalogue, cart, and farm state around a Supabase-backed data layer, with repository SQL for the platform’s database setup."
+      },
+      {
+        "title": "Keep privileged integration work server-side.",
+        "text": "Node API functions implement order-related and payment-provider workflows. Their existence demonstrates backend integration work, not a claim that the platform has undergone a security audit or guarantees settlement."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Client-side application modules",
+        "path": "js",
+        "detail": "Catalogue, cart, farm tools, authentication, and state organization."
+      },
+      {
+        "title": "Server-side API functions",
+        "path": "api",
+        "detail": "Order, delivery, and provider integration endpoints. This portfolio neither invokes nor modifies them."
+      },
+      {
+        "title": "Database setup",
+        "path": "supabase",
+        "detail": "Repository SQL and setup for the Supabase-backed platform."
+      }
+    ],
+    "walkthrough": [
+      "Visit the homepage and explore its marketplace and farm-tool entry points.",
+      "Browse produce categories or open the production-cost calculator; no purchase is needed to see the interface.",
+      "Use the source links to examine the data and API boundaries. Treat checkout as live, not a demo."
+    ],
+    "boundary": "A live web platform with integrations still requiring normal operational validation. Farmer counts, settlement SLAs, revenue, and marketplace adoption are not asserted here.",
+    "next": "tea-farm-ledger"
+  }
+]

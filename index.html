@@ -12,6 +12,7 @@
     <link rel="icon" type="image/jpeg" href="profile.jpeg" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="portfolio.css" />
+    <link rel="stylesheet" href="makeover.css" />
   </head>
   <body class="portfolio">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +35,7 @@
           <li><a href="#projects">Selected work</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Toolkit</a></li>
+          <li><a href="resume.html">Résumé</a></li>
           <li><a href="#booking">Book a service</a></li>
           <li><a href="#contact" class="nav-contact">Let’s talk ↗</a></li>
         </ul>
@@ -54,14 +56,14 @@
             </h1>
             <p class="hero-description">
               I’m Ryan Lagat, a full-stack developer and founder of Virtech. I
-              build practical websites, offline-first tools, and integrations
-              that help businesses move forward.
+              build offline-first applications, reliable business workflows, and
+              thoughtful interfaces—from field records to the shop counter.
             </p>
             <div class="hero-buttons">
               <a href="#projects" class="button-primary"
                 >Explore my work <span>↗</span></a
-              ><a href="#contact" class="button-text"
-                >Let’s build something <span>→</span></a
+              ><a href="resume.html" class="button-text"
+                >Read my résumé <span>↗</span></a
               >
             </div>
             <div class="hero-footnote">
@@ -69,36 +71,11 @@
               ><span>OFFLINE-FIRST THINKING</span>
             </div>
           </div>
-          <aside class="portrait-card" aria-label="Meet Ryan">
-            <div class="portrait-top">
-              <span>INDEPENDENT DEVELOPER / VIRTECH</span><span>01 / RL</span>
-            </div>
-            <div class="portrait-image">
-              <img
-                src="profile.jpeg"
-                alt="Virtech monogram"
-                width="400"
-                height="460"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="portrait-caption">
-              <div>
-                <strong>Ryan Kibichiy Lagat</strong
-                ><span>Developer · Founder · Problem solver</span>
-              </div>
-              <a
-                href="https://github.com/rrr810"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ryan on GitHub"
-                >↗</a
-              >
-            </div>
-            <div class="portrait-note">
-              <span class="status-dot"></span> From an idea to something that
-              works.
-            </div>
+          <aside class="engineering-card" aria-label="Featured engineering project">
+            <div class="engineering-card-top"><span class="status-dot"></span> ENGINEERING IN PRACTICE <span>/ 01</span></div>
+            <a href="work/tea-farm-ledger.html" class="hero-project-shot"><img src="assets/screenshots/tea-ledger.jpg" alt="Tea Farm Ledger daily picking sheet, captured from the actual project interface" width="1280" height="840" fetchpriority="high"><span>TEA FARM LEDGER <span>READ THE BUILD ↗</span></span></a>
+            <div class="engineering-card-copy"><p class="eyebrow">LOCAL-FIRST. DELIBERATE BY DESIGN.</p><p>The interface is the beginning.<br><strong>The workflow is the work.</strong></p><div class="engineering-signals"><span>Offline capture</span><span>Explicit sync</span><span>Payroll rules</span></div></div>
+            <div class="engineering-card-bottom"><span>TypeScript / React / IndexedDB</span><span>↗</span></div>
           </aside>
         </div>
         <div class="container hero-bottom">
@@ -114,165 +91,45 @@
               <h2>Real problems.<br /><span>Practical solutions.</span></h2>
             </div>
             <p>
-              A few things I’m building for the way people actually work.
-              Explore the code, the decisions, and the details.
+              Three builds. Three different constraints. Explore the working
+              interfaces, the trade-offs, and the code behind each one.
             </p>
           </div>
-          <div class="work-grid">
-            <article class="work-card">
-              <a
-                class="project-art ledger"
-                href="https://github.com/rrr810/tea-farm-ledger"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Explore Tea Farm Ledger on GitHub"
-                ><div class="art-header">
-                  <span>TEA FARM LEDGER</span><span>↗</span>
-                </div>
-                <img
-                  src="assets/ledger.svg"
-                  alt="Tea Farm Ledger concept illustration"
-                  width="640"
-                  height="420"
-                  loading="lazy"
-                />
-                <div class="art-footer">
-                  <span>PROJECT OVERVIEW / 01</span><span>VIRTECH</span>
-                </div></a
-              >
-              <div class="work-body">
-                <p class="eyebrow">01 / Field records, without the friction.</p>
-                <h3>Tea Farm Ledger</h3>
-                <p>
-                  Keeping field records and weekly payroll usable when
-                  connectivity isn’t reliable.
-                </p>
-                <details>
-                  <summary>Behind the build <span>+</span></summary>
-                  <p>
-                    An offline-first ledger with a supervisor PWA, sync
-                    workflows, and an audit trail for corrections.
-                  </p>
-                </details>
-                <div class="tool-tags">
-                  <span>TypeScript</span><span>React</span><span>Fastify</span
-                  ><span>IndexedDB</span>
-                </div>
-                <div class="work-links">
-                  <a
-                    href="https://github.com/rrr810/tea-farm-ledger"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Explore the code ↗</a
-                  ><a
-                    href="https://tea-farm-ledger.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live project ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="work-card">
-              <a
-                class="project-art pos"
-                href="https://github.com/rrr810/virrtech-pos"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Explore VirrTech POS on GitHub"
-                ><div class="art-header">
-                  <span>VIRRTECH POS</span><span>↗</span>
-                </div>
-                <img
-                  src="assets/pos.svg"
-                  alt="VirrTech POS concept illustration"
-                  width="640"
-                  height="420"
-                  loading="lazy"
-                />
-                <div class="art-footer">
-                  <span>PROJECT OVERVIEW / 02</span><span>VIRTECH</span>
-                </div></a
-              >
-              <div class="work-body">
-                <p class="eyebrow">02 / Built for the everyday shop.</p>
-                <h3>VirrTech POS</h3>
-                <p>
-                  Small shops need a fast way to manage sales and stock, even
-                  when the network drops.
-                </p>
-                <details>
-                  <summary>Behind the build <span>+</span></summary>
-                  <p>
-                    An installable, mobile-first POS prototype with local
-                    storage, barcode scanning, and explicit checkout states.
-                    Payment flows in this project are simulated.
-                  </p>
-                </details>
-                <div class="tool-tags">
-                  <span>JavaScript</span><span>IndexedDB</span
-                  ><span>Service Worker</span><span>ZXing</span>
-                </div>
-                <div class="work-links">
-                  <a
-                    href="https://github.com/rrr810/virrtech-pos"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Explore the code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="work-card">
-              <a
-                class="project-art shamba"
-                href="https://github.com/rrr810/sokoshamba-by-virrtech-group-"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Explore SokoShamba on GitHub"
-                ><div class="art-header">
-                  <span>SOKOSHAMBA</span><span>↗</span>
-                </div>
-                <img
-                  src="assets/shamba.svg"
-                  alt="SokoShamba concept illustration"
-                  width="640"
-                  height="420"
-                  loading="lazy"
-                />
-                <div class="art-footer">
-                  <span>PROJECT OVERVIEW / 03</span><span>VIRTECH</span>
-                </div></a
-              >
-              <div class="work-body">
-                <p class="eyebrow">03 / Technology, closer to the farm.</p>
-                <h3>SokoShamba</h3>
-                <p>
-                  Bringing agricultural marketplace and farm-management
-                  workflows into one Kenyan-focused platform.
-                </p>
-                <details>
-                  <summary>Behind the build <span>+</span></summary>
-                  <p>
-                    A web project combining marketplace pages, farm tools, and a
-                    Supabase-backed application structure.
-                  </p>
-                </details>
-                <div class="tool-tags">
-                  <span>JavaScript</span><span>HTML & CSS</span
-                  ><span>Supabase</span>
-                </div>
-                <div class="work-links">
-                  <a
-                    href="https://github.com/rrr810/sokoshamba-by-virrtech-group-"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Explore the code ↗</a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
+<!-- SELECTED_PROJECTS_START -->
+<div class="work-grid"><article class="work-card">
+  <a class="project-art product-capture sage" href="work/tea-farm-ledger.html" aria-label="Read the Tea Farm Ledger case study">
+    <div class="capture-chrome"><span class="window-dots" aria-hidden="true">● ● ●</span><span>Tea Farm Ledger / UI capture</span><span aria-hidden="true">↗</span></div>
+    <img src="assets/screenshots/tea-ledger.jpg" alt="Tea Farm Ledger supervisor interface showing the daily picking sheet and empty worker register" width="1280" height="840" loading="lazy">
+    <span class="capture-caption">ACTUAL PROJECT UI · LOCAL CAPTURE</span>
+  </a>
+  <div class="work-body"><p class="eyebrow">01 / Field operations / Offline-first PWA</p><h3>Tea Farm Ledger</h3><p class="project-thesis">Field records that don’t depend on a signal.</p><p>An offline-first picking register and weekly payroll workflow for Kenyan tea farms. Built around the hard parts: sync, decimal-safe records, and corrections after a week is locked.</p><div class="tool-tags"><span>TypeScript</span><span>React</span><span>Dexie / IndexedDB</span><span>Fastify</span></div>
+    <div class="project-actions"><a class="case-link" href="work/tea-farm-ledger.html">Read case study <span aria-hidden="true">→</span></a><a href="https://tea-farm-ledger.vercel.app/" target="_blank" rel="noopener noreferrer" class="demo-link">Open field app <span aria-hidden="true">↗</span></a></div>
+    <p class="project-status"><span class="status-dot"></span>Field-app preview</p>
+  </div>
+</article>
+<article class="work-card">
+  <a class="project-art product-capture lavender" href="work/virrtech-pos.html" aria-label="Read the VirrTech Duka POS case study">
+    <div class="capture-chrome"><span class="window-dots" aria-hidden="true">● ● ●</span><span>VirrTech Duka POS / UI capture</span><span aria-hidden="true">↗</span></div>
+    <img src="assets/screenshots/virrtech-pos.jpg" alt="VirrTech Duka POS interface with seeded demo products, register navigation, and shopping cart" width="1280" height="840" loading="lazy">
+    <span class="capture-caption">ACTUAL PROJECT UI · LOCAL CAPTURE</span>
+  </a>
+  <div class="work-body"><p class="eyebrow">02 / Retail systems / Browser-based prototype</p><h3>VirrTech Duka POS</h3><p class="project-thesis">A shop’s daily workflow, built for the browser.</p><p>A mobile-first point-of-sale prototype with local inventory, barcode scanning, simulated checkout, receipts, and constrained returns. All shop data stays in the browser.</p><div class="tool-tags"><span>JavaScript</span><span>IndexedDB</span><span>Service worker</span><span>ZXing</span></div>
+    <div class="project-actions"><a class="case-link" href="work/virrtech-pos.html">Read case study <span aria-hidden="true">→</span></a><a href="https://rrr810.github.io/virrtech-pos/" target="_blank" rel="noopener noreferrer" class="demo-link">Try the POS demo <span aria-hidden="true">↗</span></a></div>
+    <p class="project-status"><span class="status-dot"></span>Interactive / Simulated payments</p>
+  </div>
+</article>
+<article class="work-card">
+  <a class="project-art product-capture gold" href="work/sokoshamba.html" aria-label="Read the SokoShamba case study">
+    <div class="capture-chrome"><span class="window-dots" aria-hidden="true">● ● ●</span><span>SokoShamba / UI capture</span><span aria-hidden="true">↗</span></div>
+    <img src="assets/screenshots/sokoshamba.jpg" alt="SokoShamba homepage with agricultural imagery, marketplace navigation, and farm-tool entry points" width="1280" height="840" loading="lazy">
+    <span class="capture-caption">ACTUAL PROJECT UI · LOCAL CAPTURE</span>
+  </a>
+  <div class="work-body"><p class="eyebrow">03 / Agricultural commerce / Web platform</p><h3>SokoShamba</h3><p class="project-thesis">Connecting agricultural tools with marketplace workflows.</p><p>A Kenyan-focused agricultural web platform combining produce discovery, seller workflows, farm planning, and cost-calculation tools, with Supabase-backed data and server-side API endpoints.</p><div class="tool-tags"><span>JavaScript</span><span>HTML / CSS</span><span>Supabase</span><span>Node.js APIs</span></div>
+    <div class="project-actions"><a class="case-link" href="work/sokoshamba.html">Read case study <span aria-hidden="true">→</span></a><a href="https://sokoshamba-by-virrtech-group.vercel.app/" target="_blank" rel="noopener noreferrer" class="demo-link">Visit live platform <span aria-hidden="true">↗</span></a></div>
+    <p class="project-status"><span class="status-dot"></span>Live site / Browse only</p>
+  </div>
+</article></div>
+<!-- SELECTED_PROJECTS_END -->
           <a
             class="all-work"
             href="https://github-command-centre.vercel.app/"
@@ -297,9 +154,10 @@
             <h2>
               Curiosity started it.<br /><span>Building keeps it going.</span>
             </h2>
-            <a href="resume.pdf" download class="button-text resume-link"
-              >Download my résumé <span>↓ PDF</span></a
+            <a href="resume.html" class="button-text resume-link"
+              >Explore my résumé <span>↗</span></a
             >
+            <a href="resume.pdf" download class="resume-download">Download the one-page PDF ↓</a>
           </div>
           <div class="about-copy">
             <p>
@@ -320,6 +178,7 @@
             <div class="about-signature">
               Ryan Lagat <span> / Virtech</span>
             </div>
+            <div class="resume-path"><p>Looking for the concise version? Projects, technical strengths, and source links—all in one place.</p><a href="resume.html">Read the résumé ↗</a></div>
           </div>
         </div>
       </section>
@@ -389,12 +248,13 @@
       </section>
       <section id="payment-showcase" class="payment-showcase">
         <div class="container">
-          <p class="eyebrow">EXISTING PAYMENT SHOWCASE</p>
-          <h2>Try the payment integration.</h2>
+          <p class="eyebrow">INTEGRATION LAB</p>
+          <h2>A closer look at integrations.</h2>
           <p class="payment-notice">
-            This is a live payment integration, not a simulated checkout. Only
-            proceed if you intend to pay.
+            The original live payment integration is available below. Open it only
+            if you intend to explore a real checkout—not a simulation.
           </p>
+          <details class="live-integration"><summary><span><strong>Open the live payment showcase</strong><small>Existing integration · Real charges · Not a sandbox</small></span><span class="disclosure-plus" aria-hidden="true">+</span></summary>
           <div class="payment-showcase-grid">
                 <div class="project-card glass-card animate-on-scroll stagger-1">
                     <div class="project-image-container">
@@ -436,6 +296,7 @@
                     </div>
                 </div>
           </div>
+          </details>
         </div>
       </section>
     <section id="booking" class="booking animate-on-scroll">

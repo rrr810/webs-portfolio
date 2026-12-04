@@ -15,7 +15,11 @@
           "profile.jpeg",
           "resume.pdf",
           "resume.png",
-          "assets/**"
+          "assets/**",
+          "resume.html",
+          "makeover.css",
+          "case-study.css",
+          "work/**"
         ]
       }
     },
