@@ -5,12 +5,38 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 // Middleware
+app.use('/api/contact', express.json({ limit: '20kb' }));
+app.use('/api/contact', (error, req, res, next) => {
+  if (error.type === 'entity.parse.failed' || error.type === 'entity.too.large') {
+    return res.status(error.status).json({ success: false, message: error.status === 413 ? 'Message is too large.' : 'Invalid JSON.' });
+  }
+  next(error);
+});
+app.all('/api/contact', require('./api/contact'));
 app.use(cors());
 app.use(express.json());
-app.use(express.static('.'));
+// Only public assets are served. Never expose source code, tests, or database files.
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
+const publicFiles = new Set(['index.html', 'payment.html', 'styles.css', 'portfolio.css', 'script.js', 'portfolio.js', 'profile.jpeg', 'resume.pdf', 'resume.png']);
+app.use((req, res, next) => {
+  const file = req.path === '/' ? 'index.html' : req.path.slice(1);
+  if (['GET', 'HEAD'].includes(req.method) && publicFiles.has(file)) return res.sendFile(path.join(__dirname, file));
+  next();
+});
+// Legacy booking records contain personal information. Disabled unless explicitly secured.
+app.use('/api/admin', (req, res, next) => {
+  const { timingSafeEqual } = require('node:crypto');
+  const expected = process.env.ADMIN_API_TOKEN;
+  const actual = req.headers.authorization || '';
+  if (!expected) return res.sendStatus(404);
+  const token = Buffer.from(`Bearer ${expected}`);
+  const supplied = Buffer.from(actual);
+  if (token.length !== supplied.length || !timingSafeEqual(token, supplied)) return res.sendStatus(401);
+  next();
+});
 
 // In-memory storage for bookings (can be replaced with database)
 let bookings = [];
@@ -323,7 +349,7 @@ app.get('/api/health', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+if (require.main === module) app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Webhook endpoints:`);
   console.log(`  - POST /api/webhook/booking`);
