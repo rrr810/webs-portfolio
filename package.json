@@ -4,17 +4,28 @@
   "description": "Webhook handler for Paystack payments",
   "main": "webhook-handler.js",
   "scripts": {
-    "start": "node webhook-handler.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "dev": "node server.js",
+    "start:legacy-webhook": "node webhook-handler.js",
+    "test:browser": "playwright test",
+    "db:setup": "node scripts/setup-database.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "nodemailer": "^7.0.10",
     "resend": "^6.9.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

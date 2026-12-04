@@ -1,257 +1,404 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Kibichiy Lagat - Full Stack Web Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/jpeg" href="profile.jpeg">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <nav class="navbar glass">
-        <div class="nav-container">
-            <h2 class="nav-logo">VIRTECH</h2>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#booking">Book Service</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ryan Kibichiy Lagat — full-stack developer and Virtech founder in Kenya. Practical web applications, offline-first tools, and business integrations."
+    />
+    <meta name="theme-color" content="#171817" />
+    <title>Ryan Lagat — Practical software. Real impact.</title>
+    <link rel="icon" type="image/jpeg" href="profile.jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body class="portfolio">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="#hero" class="brand" aria-label="Ryan Lagat home"
+          >r<span>.</span> <small>RYAN LAGAT</small></a
+        >
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle navigation"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+        >
+          <span class="bar"></span><span class="bar"></span
+          ><span class="bar"></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#projects">Selected work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Toolkit</a></li>
+          <li><a href="#booking">Book a service</a></li>
+          <li><a href="#contact" class="nav-contact">Let’s talk ↗</a></li>
+        </ul>
+      </div>
     </nav>
-
-    <section id="hero" class="hero">
-        <canvas id="particles-canvas"></canvas>
-        <div class="hero-content">
-            <div class="hero-image animate-fade-in-left">
-                <img src="profile.jpeg" alt="Ryan Kibichiy Lagat" class="profile-photo animate-bounce-in">
+    <main id="main">
+      <section id="hero" class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="intro">
+            <p class="eyebrow">
+              <span class="status-dot"></span> KENYA BASED. BUILDING BEYOND.
+            </p>
+            <h1>
+              Useful code.<br />Thoughtful design.<br /><em
+                >Real-world impact.</em
+              >
+            </h1>
+            <p class="hero-description">
+              I’m Ryan Lagat, a full-stack developer and founder of Virtech. I
+              build practical websites, offline-first tools, and integrations
+              that help businesses move forward.
+            </p>
+            <div class="hero-buttons">
+              <a href="#projects" class="button-primary"
+                >Explore my work <span>↗</span></a
+              ><a href="#contact" class="button-text"
+                >Let’s build something <span>→</span></a
+              >
             </div>
-            <div class="hero-text animate-fade-in-right">
-                <h1>Hi, I'm <span>Ryan Kibichiy Lagat</span></h1>
-                <p class="hero-subtitle">Full Stack Developer & Virtech Founder</p>
-                <p class="hero-description">Crafting innovative digital solutions with passion and precision. Specializing in modern web technologies, M-Pesa integrations, and AI-driven experiences.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="cta-button">View Projects</a>
-                    <a href="resume.png" download class="resume-button">Download Resume</a>
-                </div>
+            <div class="hero-footnote">
+              <span>FULL-STACK DEVELOPMENT</span
+              ><span>OFFLINE-FIRST THINKING</span>
             </div>
+          </div>
+          <aside class="portrait-card" aria-label="Meet Ryan">
+            <div class="portrait-top">
+              <span>INDEPENDENT DEVELOPER / VIRTECH</span><span>01 / RL</span>
+            </div>
+            <div class="portrait-image">
+              <img
+                src="profile.jpeg"
+                alt="Virtech monogram"
+                width="400"
+                height="460"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="portrait-caption">
+              <div>
+                <strong>Ryan Kibichiy Lagat</strong
+                ><span>Developer · Founder · Problem solver</span>
+              </div>
+              <a
+                href="https://github.com/rrr810"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ryan on GitHub"
+                >↗</a
+              >
+            </div>
+            <div class="portrait-note">
+              <span class="status-dot"></span> From an idea to something that
+              works.
+            </div>
+          </aside>
         </div>
-    </section>
-
-    <section id="about" class="about animate-on-scroll">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-text animate-on-scroll">
-                    <p>As the founder of <span class="highlight">Virtech Group</span>, I lead a team dedicated to pushing the boundaries of technology. My journey in <span class="highlight">Full Stack Development</span> began with a curiosity for creating seamless user experiences, and it has evolved into a mastery of modern web technologies.</p>
-                    <p>I believe in the power of technology to transform businesses and enhance lives. Whether it's integrating payment systems like <span class="highlight">M-Pesa</span> or developing intelligent <span class="highlight">AI Chatbots</span>, I approach each project with creativity, precision, and a commitment to excellence.</p>
-                </div>
-                <div class="about-image animate-on-scroll">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Coding Setup" onerror="this.src='https://placehold.co/600x400/2A2A3D/FF6F3C?text=Coding+Setup'">
-                </div>
-            </div>
-            <div class="about-stats">
-                <div class="stat animate-on-scroll stagger-1">
-                    <h3>5+</h3>
-                    <p>Years Experience</p>
-                </div>
-                <div class="stat animate-on-scroll stagger-2">
-                    <h3>50+</h3>
-                    <p>Projects Completed</p>
-                </div>
-                <div class="stat animate-on-scroll stagger-3">
-                    <h3>100%</h3>
-                    <p>Client Satisfaction</p>
-                </div>
-            </div>
+        <div class="container hero-bottom">
+          <span>BUILT WITH PURPOSE, NOT JUST PIXELS.</span
+          ><a href="#projects">SCROLL TO EXPLORE ↓</a>
         </div>
-    </section>
-
-    <section id="skills" class="skills animate-on-scroll">
+      </section>
+      <section id="projects" class="work-section">
         <div class="container">
-            <h2>My Skills</h2>
-            <div class="skills-grid">
-                <!-- Skill 1: HTML5 -->
-                <div class="skill-card glass-card animate-on-scroll stagger-1" data-percentage="95">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5</h3>
-                    <p>Semantic markup and accessibility-focused development</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">95%</span>
-                    </div>
-                </div>
-                <!-- Skill 2: CSS3 -->
-                <div class="skill-card glass-card animate-on-scroll stagger-2" data-percentage="90">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                    <p>Responsive design and modern styling techniques</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">90%</span>
-                    </div>
-                </div>
-                <!-- Skill 3: JavaScript -->
-                <div class="skill-card glass-card animate-on-scroll stagger-3" data-percentage="85">
-                    <i class="fab fa-js-square"></i>
-                    <h3>JavaScript (ES6+)</h3>
-                    <p>Dynamic interactions and full-stack functionality</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">85%</span>
-                    </div>
-                </div>
-                <!-- Skill 4: React -->
-                <div class="skill-card glass-card animate-on-scroll stagger-4" data-percentage="80">
-                    <i class="fab fa-react"></i>
-                    <h3>React.js / Next.js</h3>
-                    <p>Modern frontend frameworks and SSR</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">80%</span>
-                    </div>
-                </div>
-                <!-- Skill 5: Tailwind/Framer -->
-                <div class="skill-card glass-card animate-on-scroll stagger-5" data-percentage="75">
-                    <i class="fas fa-wind"></i>
-                    <h3>Tailwind CSS / Framer Motion</h3>
-                    <p>Styling libraries and animations</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">75%</span>
-                    </div>
-                </div>
-                <!-- Skill 6: Responsive Design -->
-                <div class="skill-card glass-card animate-on-scroll stagger-6" data-percentage="90">
-                    <i class="fas fa-mobile-alt"></i>
-                    <h3>Responsive / Mobile-first</h3>
-                    <p>Mobile-optimized web experiences</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">90%</span>
-                    </div>
-                </div>
-                <!-- Skill 7: Node.js -->
-                <div class="skill-card glass-card animate-on-scroll stagger-1" data-percentage="80">
-                    <i class="fab fa-node-js"></i>
-                    <h3>Node.js & Express.js</h3>
-                    <p>Backend development and APIs</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">80%</span>
-                    </div>
-                </div>
-                <!-- Skill 8: MongoDB -->
-                <div class="skill-card glass-card animate-on-scroll stagger-2" data-percentage="75">
-                    <i class="fas fa-database"></i>
-                    <h3>MongoDB / MySQL / PostgreSQL</h3>
-                    <p>Database design and management</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">75%</span>
-                    </div>
-                </div>
-                <!-- Skill 9: REST/GraphQL -->
-                <div class="skill-card glass-card animate-on-scroll stagger-3" data-percentage="70">
-                    <i class="fas fa-exchange-alt"></i>
-                    <h3>REST API & GraphQL</h3>
-                    <p>API design and integration</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">70%</span>
-                    </div>
-                </div>
-                <!-- Skill 10: Authentication -->
-                <div class="skill-card glass-card animate-on-scroll stagger-4" data-percentage="70">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>JWT / OAuth Authentication</h3>
-                    <p>Secure authentication systems</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">70%</span>
-                    </div>
-                </div>
-                <!-- Skill 11: Payments -->
-                <div class="skill-card glass-card animate-on-scroll stagger-5" data-percentage="80">
-                    <i class="fas fa-credit-card"></i>
-                    <h3>M-Pesa / Stripe / PayPal</h3>
-                    <p>Payment integration (UI only)</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">80%</span>
-                    </div>
-                </div>
-                <!-- Skill 12: Cloud -->
-                <div class="skill-card glass-card animate-on-scroll stagger-6" data-percentage="65">
-                    <i class="fas fa-cloud"></i>
-                    <h3>Cloud Functions</h3>
-                    <p>Firebase / Vercel / AWS Lambda</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">65%</span>
-                    </div>
-                </div>
-                <!-- Skill 13: Git -->
-                <div class="skill-card glass-card animate-on-scroll stagger-1" data-percentage="85">
-                    <i class="fab fa-git-alt"></i>
-                    <h3>Git & GitHub</h3>
-                    <p>Version control and collaboration</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">85%</span>
-                    </div>
-                </div>
-                <!-- Skill 14: AI Chatbots -->
-                <div class="skill-card glass-card animate-on-scroll stagger-2" data-percentage="75">
-                    <i class="fas fa-robot"></i>
-                    <h3>AI Chatbots / OpenAI API</h3>
-                    <p>Intelligent conversational interfaces</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">75%</span>
-                    </div>
-                </div>
-                <!-- Skill 15: Python -->
-                <div class="skill-card glass-card animate-on-scroll stagger-3" data-percentage="60">
-                    <i class="fab fa-python"></i>
-                    <h3>Python / ML Basics</h3>
-                    <p>Scripting and machine learning</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">60%</span>
-                    </div>
-                </div>
-                <!-- Skill 16: Soft Skills -->
-                <div class="skill-card glass-card animate-on-scroll stagger-4" data-percentage="90">
-                    <i class="fas fa-users-cog"></i>
-                    <h3>Soft Skills</h3>
-                    <p>UX thinking, problem-solving, communication</p>
-                    <div class="skill-progress">
-                        <div class="skill-progress-bar"></div>
-                        <span class="skill-percentage">90%</span>
-                    </div>
-                </div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / SELECTED WORK</p>
+              <h2>Real problems.<br /><span>Practical solutions.</span></h2>
             </div>
+            <p>
+              A few things I’m building for the way people actually work.
+              Explore the code, the decisions, and the details.
+            </p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <a
+                class="project-art ledger"
+                href="https://github.com/rrr810/tea-farm-ledger"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore Tea Farm Ledger on GitHub"
+                ><div class="art-header">
+                  <span>TEA FARM LEDGER</span><span>↗</span>
+                </div>
+                <img
+                  src="assets/ledger.svg"
+                  alt="Tea Farm Ledger concept illustration"
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                />
+                <div class="art-footer">
+                  <span>PROJECT OVERVIEW / 01</span><span>VIRTECH</span>
+                </div></a
+              >
+              <div class="work-body">
+                <p class="eyebrow">01 / Field records, without the friction.</p>
+                <h3>Tea Farm Ledger</h3>
+                <p>
+                  Keeping field records and weekly payroll usable when
+                  connectivity isn’t reliable.
+                </p>
+                <details>
+                  <summary>Behind the build <span>+</span></summary>
+                  <p>
+                    An offline-first ledger with a supervisor PWA, sync
+                    workflows, and an audit trail for corrections.
+                  </p>
+                </details>
+                <div class="tool-tags">
+                  <span>TypeScript</span><span>React</span><span>Fastify</span
+                  ><span>IndexedDB</span>
+                </div>
+                <div class="work-links">
+                  <a
+                    href="https://github.com/rrr810/tea-farm-ledger"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Explore the code ↗</a
+                  ><a
+                    href="https://tea-farm-ledger.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Live project ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a
+                class="project-art pos"
+                href="https://github.com/rrr810/virrtech-pos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore VirrTech POS on GitHub"
+                ><div class="art-header">
+                  <span>VIRRTECH POS</span><span>↗</span>
+                </div>
+                <img
+                  src="assets/pos.svg"
+                  alt="VirrTech POS concept illustration"
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                />
+                <div class="art-footer">
+                  <span>PROJECT OVERVIEW / 02</span><span>VIRTECH</span>
+                </div></a
+              >
+              <div class="work-body">
+                <p class="eyebrow">02 / Built for the everyday shop.</p>
+                <h3>VirrTech POS</h3>
+                <p>
+                  Small shops need a fast way to manage sales and stock, even
+                  when the network drops.
+                </p>
+                <details>
+                  <summary>Behind the build <span>+</span></summary>
+                  <p>
+                    An installable, mobile-first POS prototype with local
+                    storage, barcode scanning, and explicit checkout states.
+                    Payment flows in this project are simulated.
+                  </p>
+                </details>
+                <div class="tool-tags">
+                  <span>JavaScript</span><span>IndexedDB</span
+                  ><span>Service Worker</span><span>ZXing</span>
+                </div>
+                <div class="work-links">
+                  <a
+                    href="https://github.com/rrr810/virrtech-pos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Explore the code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a
+                class="project-art shamba"
+                href="https://github.com/rrr810/sokoshamba-by-virrtech-group-"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore SokoShamba on GitHub"
+                ><div class="art-header">
+                  <span>SOKOSHAMBA</span><span>↗</span>
+                </div>
+                <img
+                  src="assets/shamba.svg"
+                  alt="SokoShamba concept illustration"
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                />
+                <div class="art-footer">
+                  <span>PROJECT OVERVIEW / 03</span><span>VIRTECH</span>
+                </div></a
+              >
+              <div class="work-body">
+                <p class="eyebrow">03 / Technology, closer to the farm.</p>
+                <h3>SokoShamba</h3>
+                <p>
+                  Bringing agricultural marketplace and farm-management
+                  workflows into one Kenyan-focused platform.
+                </p>
+                <details>
+                  <summary>Behind the build <span>+</span></summary>
+                  <p>
+                    A web project combining marketplace pages, farm tools, and a
+                    Supabase-backed application structure.
+                  </p>
+                </details>
+                <div class="tool-tags">
+                  <span>JavaScript</span><span>HTML & CSS</span
+                  ><span>Supabase</span>
+                </div>
+                <div class="work-links">
+                  <a
+                    href="https://github.com/rrr810/sokoshamba-by-virrtech-group-"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Explore the code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <a
+            class="all-work"
+            href="https://github-command-centre.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><div>
+              <p class="eyebrow">WANT THE TECHNICAL DEEP DIVE?</p>
+              <h3>Explore my Engineering Command Centre.</h3>
+              <p>
+                Repository insights, contribution history, and the wider body of
+                work.
+              </p>
+            </div>
+            <span aria-hidden="true">↗</span></a
+          >
         </div>
-    </section>
-
-    <section id="projects" class="projects animate-on-scroll">
+      </section>
+      <section id="about" class="about-section">
+        <div class="container about-layout">
+          <div>
+            <p class="eyebrow">02 / THE PERSON</p>
+            <h2>
+              Curiosity started it.<br /><span>Building keeps it going.</span>
+            </h2>
+            <a href="resume.pdf" download class="button-text resume-link"
+              >Download my résumé <span>↓ PDF</span></a
+            >
+          </div>
+          <div class="about-copy">
+            <p>
+              I’m Ryan Kibichiy Lagat, a developer based in Kenya and the
+              founder of Virtech. I started exploring web development while in
+              school. That curiosity grew into a drive to build software people
+              can actually use.
+            </p>
+            <p>
+              I’m drawn to the practical challenges: keeping a shop running
+              offline, making field records more reliable, or turning a business
+              idea into a usable web experience.
+            </p>
+            <p>
+              My approach is simple: understand the problem, make thoughtful
+              technical choices, and keep improving what ships.
+            </p>
+            <div class="about-signature">
+              Ryan Lagat <span> / Virtech</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="toolkit-section">
         <div class="container">
-            <h2>Featured Projects</h2>
-            <div class="projects-grid">
-                <!-- Project 1: Virtech Payment Gateway -->
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / THE TOOLKIT</p>
+              <h2>Skills shaped<br /><span>by building.</span></h2>
+            </div>
+            <p>
+              No percentage bars. Just the technologies and approaches used
+              across my projects.
+            </p>
+          </div>
+          <div class="toolkit-grid">
+            <article class="toolkit-card">
+              <span class="toolkit-number">/ 01</span>
+              <h3>Interfaces</h3>
+              <p>
+                Responsive experiences that feel at home on a phone or a
+                desktop.
+              </p>
+              <div class="tool-tags">
+                <span>JavaScript</span><span>TypeScript</span><span>React</span
+                ><span>HTML</span><span>CSS</span><span>Tailwind CSS</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <span class="toolkit-number">/ 02</span>
+              <h3>APIs & data</h3>
+              <p>
+                Connecting interfaces to structured data and business workflows.
+              </p>
+              <div class="tool-tags">
+                <span>Node.js</span><span>Fastify</span><span>PostgreSQL</span
+                ><span>Supabase</span><span>REST APIs</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <span class="toolkit-number">/ 03</span>
+              <h3>Offline-first</h3>
+              <p>
+                Useful software shouldn’t stop working when the signal does.
+              </p>
+              <div class="tool-tags">
+                <span>IndexedDB</span><span>Service workers</span
+                ><span>PWAs</span><span>Sync workflows</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <span class="toolkit-number">/ 04</span>
+              <h3>Build & ship</h3>
+              <p>From local experiments to versioned, deployed applications.</p>
+              <div class="tool-tags">
+                <span>Git</span><span>GitHub</span><span>Vite</span
+                ><span>Vercel</span>
+              </div>
+            </article>
+          </div>
+          <p class="toolkit-note">
+            See the implementation in the
+            <a href="#projects">selected projects ↑</a>. Always learning, always
+            refining.
+          </p>
+        </div>
+      </section>
+      <section id="payment-showcase" class="payment-showcase">
+        <div class="container">
+          <p class="eyebrow">EXISTING PAYMENT SHOWCASE</p>
+          <h2>Try the payment integration.</h2>
+          <p class="payment-notice">
+            This is a live payment integration, not a simulated checkout. Only
+            proceed if you intend to pay.
+          </p>
+          <div class="payment-showcase-grid">
                 <div class="project-card glass-card animate-on-scroll stagger-1">
                     <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=400&fit=crop" alt="Virtech Payment Gateway" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=Payment+Gateway'">
+                        <img src="assets/payment.svg" alt="Payment integration illustration" class="project-image">
                     </div>
                     <div class="project-content">
                         <h3>Virtech Payment Gateway</h3>
@@ -288,110 +435,9 @@
                         </div>
                     </div>
                 </div>
-                <!-- Project 2: AI Customer Support Chatbot -->
-                <div class="project-card glass-card animate-on-scroll stagger-2">
-                    <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&h=400&fit=crop" alt="AI Customer Support Chatbot" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=AI+Chatbot'">
-                    </div>
-                    <div class="project-content">
-                        <h3>AI Customer Support Chatbot</h3>
-                        <p>An intelligent chatbot system that provides 24/7 customer support, handles inquiries, and improves user engagement.</p>
-                        <div class="project-buttons">
-                            <a href="#" class="project-btn project-btn-primary">Live Demo</a>
-                            <a href="#" class="project-btn project-btn-secondary">GitHub</a>
-                        </div>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>Node.js</span>
-                            <span>AI/ML</span>
-                            <span>NLP</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 3: E-commerce Platform -->
-                <div class="project-card glass-card animate-on-scroll stagger-3">
-                    <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=400&fit=crop" alt="E-commerce Platform" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=E-Commerce'">
-                    </div>
-                    <div class="project-content">
-                        <h3>E-commerce Platform</h3>
-                        <p>A full-featured online store with inventory management, payment processing, and admin dashboard.</p>
-                        <div class="project-buttons">
-                            <a href="#" class="project-btn project-btn-primary">Live Demo</a>
-                            <a href="#" class="project-btn project-btn-secondary">GitHub</a>
-                        </div>
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                            <span>Stripe</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 4: Project Management Dashboard -->
-                <div class="project-card glass-card animate-on-scroll stagger-1">
-                    <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=400&fit=crop" alt="Project Management Dashboard" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=Dashboard'">
-                    </div>
-                    <div class="project-content">
-                        <h3>Project Management Dashboard</h3>
-                        <p>A comprehensive dashboard for managing projects, teams, tasks, and deadlines with real-time collaboration features.</p>
-                        <div class="project-buttons">
-                            <a href="#" class="project-btn project-btn-primary">Live Demo</a>
-                            <a href="#" class="project-btn project-btn-secondary">GitHub</a>
-                        </div>
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>Firebase</span>
-                            <span>Chart.js</span>
-                            <span>Tailwind</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 5: Social Media App -->
-                <div class="project-card glass-card animate-on-scroll stagger-2">
-                    <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=400&fit=crop" alt="Social Media App" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=Social+App'">
-                    </div>
-                    <div class="project-content">
-                        <h3>Social Media Platform</h3>
-                        <p>A modern social networking application with features like posts, comments, likes, messaging, and user profiles.</p>
-                        <div class="project-buttons">
-                            <a href="#" class="project-btn project-btn-primary">Live Demo</a>
-                            <a href="#" class="project-btn project-btn-secondary">GitHub</a>
-                        </div>
-                        <div class="project-tech">
-                            <span>Next.js</span>
-                            <span>PostgreSQL</span>
-                            <span>Prisma</span>
-                            <span>AWS S3</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 6: Food Delivery App -->
-                <div class="project-card glass-card animate-on-scroll stagger-3">
-                    <div class="project-image-container">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" alt="Food Delivery App" class="project-image" onerror="this.src='https://placehold.co/400x400/2A2A3D/FF6F3C?text=Food+Delivery'">
-                    </div>
-                    <div class="project-content">
-                        <h3>Food Delivery App</h3>
-                        <p>A complete food ordering and delivery platform with restaurant listings, cart management, order tracking, and delivery driver app.</p>
-                        <div class="project-buttons">
-                            <a href="#" class="project-btn project-btn-primary">Live Demo</a>
-                            <a href="#" class="project-btn project-btn-secondary">GitHub</a>
-                        </div>
-                        <div class="project-tech">
-                            <span>React Native</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                            <span>Google Maps</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-    </section>
-
+      </section>
     <section id="booking" class="booking animate-on-scroll">
         <div class="container">
             <h2>Book a Service</h2>
@@ -439,107 +485,113 @@
         </div>
     </section>
 
-    <section id="testimonials" class="testimonials animate-on-scroll">
-        <div class="container">
-            <h2>What Clients Say</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card glass-card animate-on-scroll stagger-1">
-                    <div class="testimonial-content">
-                        <p>"Ryan delivered exceptional work on our e-commerce platform. His attention to detail and technical expertise exceeded our expectations. The M-Pesa integration was seamless and our sales have increased significantly."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="profile.jpeg" alt="Peter" class="author-photo">
-                        <div class="author-info">
-                            <h4>Peter</h4>
-                            <p>CEO, TechStart Solutions</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card animate-on-scroll stagger-2">
-                    <div class="testimonial-content">
-                        <p>"Working with Ryan was a game-changer for our business. He developed a custom AI chatbot that handles 80% of our customer inquiries. His professionalism and innovative approach are unmatched."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="profile.jpeg" alt="Michael" class="author-photo">
-                        <div class="author-info">
-                            <h4>Michael</h4>
-                            <p>Founder, InnovateCorp</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card animate-on-scroll stagger-3">
-                    <div class="testimonial-content">
-                        <p>"Ryan's full-stack development skills and UI/UX expertise transformed our outdated website into a modern, user-friendly platform. The results speak for themselves - our user engagement doubled!"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="profile.jpeg" alt="Collo" class="author-photo">
-                        <div class="author-info">
-                            <h4>Collo</h4>
-                            <p>Marketing Director, GrowthHub</p>
-                        </div>
-                    </div>
-                </div>
+      <section id="contact" class="contact-section">
+        <div class="container contact-layout">
+          <div>
+            <p class="eyebrow">04 / YOUR NEXT IDEA</p>
+            <h2>Let’s make<br /><em>something useful.</em></h2>
+            <p>
+              Have a project in mind, a problem to solve, or a question? Tell me
+              a little about it.
+            </p>
+            <a class="contact-email" href="mailto:ryanlagat752@gmail.com"
+              >ryanlagat752@gmail.com ↗</a
+            ><a class="contact-phone" href="tel:+254740793959"
+              >+254 740 793 959</a
+            >
+            <div class="contact-socials">
+              <a
+                href="https://github.com/rrr810"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              ><a
+                href="https://www.linkedin.com/in/ryanlagat"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn ↗</a
+              ><a
+                href="https://www.instagram.com/ryanlagat9/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram ↗</a
+              >
             </div>
+          </div>
+          <form id="contactForm" class="message-form">
+            <div class="form-group">
+              <label for="contact-name">Your name</label
+              ><input
+                id="contact-name"
+                name="name"
+                autocomplete="name"
+                placeholder="What should I call you?"
+                minlength="2"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email address</label
+              ><input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                maxlength="254"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">What are you thinking?</label
+              ><textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="The idea, the challenge, the possibilities…"
+                minlength="10"
+                maxlength="5000"
+                required
+              ></textarea>
+            </div>
+            <div class="contact-trap" aria-hidden="true">
+              <label for="website">Leave this empty</label
+              ><input
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <p class="privacy-note">
+              Your details are only used to respond to your enquiry. Please
+              don’t include sensitive information.
+            </p>
+            <button class="button-primary" type="submit">
+              Send your message <span>↗</span>
+            </button>
+            <p id="contact-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-    </section>
-
-    <section id="contact" class="contact animate-on-scroll">
-        <div class="container">
-            <div class="contact-cta">
-                <h3>Let's build something amazing together</h3>
-            </div>
-            <div class="contact-content">
-                <div class="contact-form-container glass animate-on-scroll">
-                    <h3>Send a Message</h3>
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <label for="contact-name">Name</label>
-                            <input type="text" id="contact-name" placeholder="Your name">
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-email">Email</label>
-                            <input type="email" id="contact-email" placeholder="Your email">
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-message">Message</label>
-                            <textarea id="contact-message" placeholder="Your message"></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
-                </div>
-                <div class="contact-info animate-on-scroll">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:ryanlagat752@gmail.com" class="contact-link">ryanlagat752@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <a href="tel:+254740793959" class="contact-link">+254 740 793 959</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Eldoret, Kenya</span>
-                    </div>
-                </div>
-            </div>
-            <div class="social-links animate-on-scroll">
-                <a href="https://www.instagram.com/ryanlagat9/" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/ryan.lagat.946" class="social-link" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://github.com/rrr810" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ryanlagat" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Ryan Kibichiy Lagat. All rights reserved. | Powered by <a href="#">Virtech Group</a></p>
-        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="#hero"
+          >r<span>.</span><small>RYAN LAGAT</small></a
+        >
+        <p>
+          © <span id="year">2026</span> Ryan Kibichiy Lagat · Built with
+          purpose.
+        </p>
+        <a href="#hero">BACK TO TOP ↑</a>
+      </div>
     </footer>
-
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID"></script>
     <script src="https://js.stripe.com/v3/"></script>
     <script src="script.js"></script>
-</body>
+    <script src="portfolio.js"></script>
+  </body>
 </html>

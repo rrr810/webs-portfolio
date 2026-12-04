@@ -1,149 +1,81 @@
-# Virtech Group Portfolio - Booking & Payment System
+# Ryan Lagat / Virtech portfolio
 
-This portfolio website includes a booking and payment system using Paystack for secure payments and automated email confirmations.
+A framework-free portfolio with a warm charcoal/orange visual refresh, a grouped toolkit, and three real project showcases: Tea Farm Ledger, VirrTech POS, and SokoShamba. ELVARE is deliberately not included.
 
-## Features
+## Run locally
 
-- Service booking form with validation
-- Paystack payment integration
-- Automatic email confirmations
-- Owner notifications
+Use Node 22:
 
-## Setup Instructions
-
-### 1. Paystack Setup
-
-1. Sign up at [Paystack](https://paystack.com)
-2. Get your public key (starts with `pk_live_` or `pk_test_`)
-3. Replace the key in `script.js`:
-   ```javascript
-   key: 'pk_live_ae04fba4c6a70e8260b76ddc7d829f90d8be2b35', // Replace with your key
-   ```
-
-### 2. Email Setup (Using Gmail)
-
-1. Enable 2-factor authentication on your Gmail account
-2. Generate an App Password: [Google App Passwords](https://support.google.com/accounts/answer/185833)
-3. Update `webhook-handler.js`:
-   ```javascript
-   auth: {
-     user: 'your-email@gmail.com', // Your Gmail
-     pass: 'your-app-password' // App password, not regular password
-   }
-   ```
-
-### 3. Webhook Setup
-
-**Option 1: Deploy webhook-handler.js (Recommended for full control)**
-1. Deploy `webhook-handler.js` to a server (Heroku, Vercel, etc.)
-2. Set the webhook URL in Paystack dashboard: `https://your-domain.com/paystack-webhook`
-3. Copy the webhook secret and update `PAYSTACK_SECRET` in `webhook-handler.js`
-
-**Option 2: Zapier Webhook (No-Code Alternative)**
-1. The webhook is already configured to send data to your Zapier webhook: `https://hooks.zapier.com/hooks/catch/25228794/usb8c1r/`
-2. In Zapier, create a Zap with "Webhooks by Zapier" as the trigger
-3. Set up your email automations in Zapier for customer confirmations and owner notifications
-4. No deployment needed - the webhook handler will send data directly to Zapier
-
-### 4. No-Code Alternative (Zapier/Make)
-
-If you prefer no-code:
-
-1. **Zapier Setup:**
-   - Create a Zap with Paystack trigger
-   - Use "New Payment" trigger
-   - Add Gmail action for customer email
-   - Add another Gmail action for your notification
-
-2. **Make.com Setup:**
-   - Create a scenario with Paystack webhook trigger
-   - Add email modules for sending confirmations
-
-## HTML Code Snippet
-
-The booking form is already integrated in `index.html`. Here's the key section:
-
-```html
-<section id="booking" class="booking animate-on-scroll">
-    <div class="container">
-        <h2>Book a Service</h2>
-        <form id="bookingForm" class="booking-form">
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" required>
-            </div>
-            <div class="form-group">
-                <label for="service">Service Type</label>
-                <select id="service" name="service" required>
-                    <option value="web-development">Full Stack Web Development</option>
-                    <option value="mpesa-integration">M-Pesa Integration</option>
-                    <option value="ai-chatbot">AI Chatbot Development</option>
-                    <option value="ui-ux-design">UI/UX Design</option>
-                    <option value="graphic-design">Graphic Design</option>
-                    <option value="digital-marketing">Digital Marketing & Branding</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="date">Preferred Date</label>
-                <input type="date" id="date" name="date" required>
-            </div>
-            <div class="form-group">
-                <label for="time">Preferred Time</label>
-                <input type="time" id="time" name="time" required>
-            </div>
-            <div class="form-group">
-                <label for="message">Additional Message</label>
-                <textarea id="message" name="message" rows="4"></textarea>
-            </div>
-            <button type="submit" class="submit-button">Book Appointment</button>
-        </form>
-    </div>
-</section>
+```sh
+npm ci
+cp .env.example .env
+npm run dev
 ```
 
-## JavaScript Integration
+Open http://localhost:3000. The server binds to `0.0.0.0` for hosted previews. The portfolio works without credentials; the contact form returns an honest unavailable message until Turso is configured. Never put server tokens in HTML, browser JavaScript, Git, or chat.
 
-Include these scripts in your HTML:
+## Turso + Vercel setup
 
-```html
-<script src="https://js.paystack.co/v1/inline.js"></script>
-<script src="script.js"></script>
+Turso is the database, **not** the HTTP backend. `api/contact.js` is the new backend endpoint; Vercel runs it as a Node function. Existing booking/payment endpoints stay in the original Express server.
+
+1. Create a Turso database and obtain its database URL and a write-capable auth token.
+2. Set these in your local `.env` and in **Vercel → Project → Settings → Environment Variables** for the environments you plan to use:
+   - `TURSO_DATABASE_URL` — your `libsql://…turso.io` URL.
+   - `TURSO_AUTH_TOKEN` — database token, server-only.
+   - `CONTACT_RATE_LIMIT_SECRET` — a random secret; generate it locally with `openssl rand -hex 32`.
+3. Run `npm run db:setup` locally, using the credentials for the intended database. It creates only `contact_messages` and its rate-limit index; it is safe to rerun. There is deliberately no publicly callable migration endpoint.
+4. Import this GitHub repository into Vercel or keep the existing project connected. Use the repository root and the checked-in `vercel.json`; framework preset **Other**, Node **22.x**, default install command (`npm ci`), and no custom frontend build/output override. The legacy explicit builds configuration packages the Express app and a separate contact function, including the public assets.
+5. Deploy **the updated branch** `arena/3a606a23-webs-portfolio`, or merge its PR before deploying your production branch. Pushing this branch does not update `master`. Redeploy after adding/changing environment variables.
+6. Submit a contact message on the deployed URL. In Turso's SQL console, confirm it with:
+
+   ```sql
+   SELECT id, name, email, message, datetime(created_at, 'unixepoch') AS received_at
+   FROM contact_messages ORDER BY created_at DESC LIMIT 20;
+   ```
+
+The new contact form **stores enquiries only**. It does not send email notifications or customer confirmations. Read messages in the Turso console for now. If Turso is missing, unavailable, or not initialized, visitors see a direct-email fallback, never a fake success.
+
+### Contact safeguards
+
+- Server-side bounds and email checks; parameterized SQL.
+- JSON-only input, request size limits, same-origin browser checks, and a honeypot.
+- Database-backed limit of 5 accepted messages per sender per hour (across function instances).
+- HMAC-hashed sender address for the rate limit, not a stored raw IP. Vercel's edge `x-real-ip` is used in production; local development uses the connection address.
+- No public message-list endpoint. Do not share the Turso token.
+- Retention is manual for now: periodically remove messages you no longer need, including their sender hashes. Add Vercel firewall/bot protections if abuse becomes an issue; the lightweight rate limit is not a complete bot defense.
+
+## Payment / booking boundary — intentionally preserved
+
+- `payment.html`, `webhook-handler.js`, and `styles.css` are byte-identical to the starting commit.
+- All frontend Paystack/booking JavaScript, keys, amounts, callbacks, metadata, redirects, and existing payment-backend code are unchanged.
+- The booking form markup and the original payment buttons remain intact. The showcase's stock header image is replaced with a local illustration; the refresh stylesheet is loaded **only** on the portfolio page, never on the payment page.
+- Turso does **not** store bookings or payment confirmations in this change. Existing Express booking storage remains in memory and is not durable on Vercel.
+- Existing email flows still require `RESEND_API_KEY` and the original provider setup. The server can now start without an email key; that does not mean legacy email flows are configured.
+- The new `npm start` runs `server.js` (the app Vercel already targets). `npm run start:legacy-webhook` retains the old standalone webhook entry point.
+
+**Existing limitations, not repaired because checkout is out of scope:** the frontend's immediate booking/payment redirects can interrupt its background fetches; existing payment reporting is not a server-verified payment ledger; PayPal/Stripe buttons are placeholders; and the alternate standalone webhook/SMTP flow needs separate review. Do not treat a POST to the legacy payment endpoint as proof of payment. Before expanding live payment use, review provider verification and webhook signatures as a separately approved task. No real charges are made by tests.
+
+Two surrounding safety fixes do not change payment handlers: public file serving is allowlisted instead of exposing repository source, and legacy booking-admin routes now return 404 unless `ADMIN_API_TOKEN` is configured. If configured, access them with `Authorization: Bearer <your-token>`.
+
+## Design & content
+
+- Portfolio-only CSS (`portfolio.css`) keeps the original checkout styles isolated.
+- Liquid-glass navigation, progressive warm section gradients (no scroll hijacking), and a fine-pointer-only hero glow.
+- Reduced-motion support, keyboard navigation, mobile menu state, and form status announcements.
+- Project visuals are original **concept illustrations**, not claimed product screenshots. Replace them with real captures when available. The original `profile.jpeg` is a Virtech monogram, not a portrait.
+- Removed unverified percentage bars, numeric business claims, placeholder project links, and testimonials reusing the same image.
+- The résumé link now downloads the existing PDF. Review that PDF yourself for current details before publishing.
+
+## Tests
+
+```sh
+npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
-## Service Pricing
+Node tests cover persistence against a temporary local libSQL database, validation, rate limiting, honest configuration failure, protected file serving, and hashes of the unchanged payment/booking boundaries. Browser tests cover desktop/mobile layouts, contact success/failure, navigation, reduced motion, and the original booking redirect. Third-party requests are blocked in browser tests; there are no live Paystack transactions. Real Turso/Vercel credentials must be checked after deployment.
 
-Current pricing in `script.js`:
+If a compatible Chromium is already installed, optionally set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for browser tests.
 
-- Web Development: KES 5,000
-- M-Pesa Integration: KES 3,000
-- AI Chatbot: KES 4,000
-- Other services: KES 1,000
-
-Update the amounts in the `payWithPaystackForBooking` function as needed.
-
-## Testing
-
-1. Fill out the booking form
-2. Submit to trigger payment
-3. Complete payment with test card details
-4. Check for confirmation emails
-
-## Deployment
-
-1. Host the website on GitHub Pages, Netlify, or Vercel
-2. Deploy the webhook handler to Heroku or similar
-3. Update Paystack webhook URL
-4. Test the complete flow
-
-## Support
-
-For issues with Paystack integration, check their [documentation](https://paystack.com/docs/).
-For email issues, ensure your Gmail app password is correct.
+Dependencies are installed from the lockfile. Previously tracked `node_modules` are removed from Git and ignored. `npm audit fix` applied compatible updates; the remaining high-severity Nodemailer advisory requires a major upgrade to the separately retained legacy SMTP flow. That upgrade is deliberately not bundled into the payment-preserving refresh.
