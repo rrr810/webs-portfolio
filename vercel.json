@@ -19,7 +19,9 @@
           "resume.html",
           "makeover.css",
           "case-study.css",
-          "work/**"
+          "work/**",
+          "effects.css",
+          "effects.js"
         ]
       }
     },

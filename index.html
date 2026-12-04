@@ -13,10 +13,13 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="portfolio.css" />
     <link rel="stylesheet" href="makeover.css" />
+    <link rel="stylesheet" href="effects.css" />
   </head>
   <body class="portfolio">
     <a class="skip-link" href="#main">Skip to content</a>
+    <div id="sunset-atmosphere" class="sunset-atmosphere" aria-hidden="true"></div>
     <nav class="navbar" aria-label="Main navigation">
+      <div class="liquid-sheen" aria-hidden="true"></div>
       <div class="nav-container">
         <a href="#hero" class="brand" aria-label="Ryan Lagat home"
           >r<span>.</span> <small>RYAN LAGAT</small></a
@@ -43,7 +46,9 @@
     </nav>
     <main id="main">
       <section id="hero" class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
+        <div id="hero-glow" class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-field" aria-hidden="true"></div>
+        <div id="pond-ripples" class="pond-ripples" aria-hidden="true"></div>
         <div class="container hero-layout">
           <div class="intro">
             <p class="eyebrow">
@@ -81,6 +86,7 @@
         <div class="container hero-bottom">
           <span>BUILT WITH PURPOSE, NOT JUST PIXELS.</span
           ><a href="#projects">SCROLL TO EXPLORE ↓</a>
+          <button id="effects-toggle" class="effects-toggle" type="button" aria-pressed="false" hidden><span class="effects-indicator" aria-hidden="true"></span><span class="effects-label">Visual effects off</span></button>
         </div>
       </section>
       <section id="projects" class="work-section">
@@ -94,6 +100,7 @@
               Three builds. Three different constraints. Explore the working
               interfaces, the trade-offs, and the code behind each one.
             </p>
+            <div class="photo-trail-pad" aria-hidden="true"><div class="photo-trail-base"><img src="assets/screenshots/tea-ledger.jpg" alt="" width="1280" height="840" loading="lazy"><img src="assets/screenshots/virrtech-pos.jpg" alt="" width="1280" height="840" loading="lazy"><img src="assets/screenshots/sokoshamba.jpg" alt="" width="1280" height="840" loading="lazy"></div><div class="project-photo-trail"></div><span class="photo-trail-hint">MOVE HERE TO EXPLORE ↗</span></div>
           </div>
 <!-- SELECTED_PROJECTS_START -->
 <div class="work-grid"><article class="work-card">
@@ -454,5 +461,6 @@
     <script src="https://js.stripe.com/v3/"></script>
     <script src="script.js"></script>
     <script src="portfolio.js"></script>
+    <script src="effects.js"></script>
   </body>
 </html>

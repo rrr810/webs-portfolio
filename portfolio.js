@@ -1,29 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const hero = document.querySelector("#hero");
-  const glow = hero.querySelector(".hero-glow");
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    hero.addEventListener(
-      "pointermove",
-      (event) => {
-        if (reducedMotion.matches) return;
-        const bounds = hero.getBoundingClientRect();
-        glow.style.setProperty(
-          "--pointer-x",
-          `${event.clientX - bounds.left}px`,
-        );
-        glow.style.setProperty(
-          "--pointer-y",
-          `${event.clientY - bounds.top}px`,
-        );
-        glow.classList.add("visible");
-      },
-      { passive: true },
-    );
-    hero.addEventListener("pointerleave", () =>
-      glow.classList.remove("visible"),
-    );
-  }
   const menu = document.getElementById("nav-menu");
   const toggle = document.getElementById("hamburger");
   const syncMenu = () =>

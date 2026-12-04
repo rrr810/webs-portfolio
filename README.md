@@ -90,3 +90,15 @@ Dependencies are installed from the lockfile. Previously tracked `node_modules` 
 - Capture provenance and the evidence used for résumé/project statements are in `docs/project-evidence.md`. Upstream test files were inspected, not executed or presented as a fresh passing test run.
 
 The résumé and project pages are static public files explicitly included in the Vercel function bundle and server allowlist. No database schema or environment-variable changes are needed for this second pass.
+
+## Curated interaction layer
+
+The screenshot-inspired effects are deliberately limited to the portfolio, not the résumé, case studies, checkout page, or payment/form components. `effects.css` and `effects.js` are optional enhancements; content and navigation remain usable when they fail to load.
+
+- **Liquid glass:** translucent navigation with a cursor-following sheen on fine-pointer devices; a readable solid fallback when backdrop filtering is unsupported.
+- **Flashlight:** an illuminated dot field and warm spotlight in the hero, driven by a mouse/trackpad. Text is never darkened or masked.
+- **Pond ripple:** click/tap a non-interactive hero surface. Waves are decorative, bounded to three, and removed when their animations finish. Links/buttons do not trigger them.
+- **Sunset scroll:** native scrolling changes a fixed, non-interactive warm background. No scroll hijacking or continuous animation loop. It fades out when payment, booking, or contact areas enter the viewport.
+- **Project photo trail:** move over the small image stack beside the Selected Work heading on wide desktops. The effect is clipped to that pad, capped at five temporary images, and removed after animation. It never covers project links or text; touch/narrow layouts omit the pad.
+
+The **Visual effects on/off** button below the hero saves an independent device preference under `virtech-visual-effects`. It never reads or changes booking/payment storage. Reduced-motion preferences override it automatically, including changes made while the page is open. The animation work is demand-driven through one queued requestAnimationFrame and pauses while the tab is hidden. No new libraries, remote image requests, credentials, or environment settings are introduced.

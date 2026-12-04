@@ -1,0 +1,334 @@
+/* Only the main portfolio loads this layer. All effects are opt-in progressive
+   enhancement, ornamental, and absent from the payment/resume/case-study pages. */
+.portfolio {
+  isolation: isolate;
+}
+.portfolio > main,
+.portfolio > .site-footer {
+  position: relative;
+  z-index: 1;
+}
+.sunset-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse at 95% var(--sunset-y, 25%),
+      hsla(var(--sunset-hue, 23deg), 65%, 49%, var(--sunset-warm, 0.035)),
+      transparent 65%
+    ),
+    radial-gradient(ellipse at 5% 20%, #a0b47808, transparent 60%);
+  transition: opacity 0.55s ease;
+}
+.effects-active .sunset-atmosphere {
+  opacity: var(--sunset-strength, 0);
+}
+/* Native scrolling drives colour only. No transforms on sections, scroll locks,
+   animation loops, or changes to content visibility. */
+.portfolio .hero .container {
+  position: relative;
+  z-index: 2;
+}
+.portfolio .hero-glow,
+.hero-field,
+.pond-ripples {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.portfolio .hero-glow {
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--light-x, 65%) var(--light-y, 40%),
+    #e8b57925,
+    #a2b47908 55%,
+    transparent 78%
+  );
+  transition: opacity 0.45s ease;
+}
+.portfolio.effects-active .hero-glow.visible {
+  opacity: 1;
+}
+.hero-field {
+  z-index: 0;
+  opacity: 0;
+  background-image: radial-gradient(circle, #d9d5a8 1px, transparent 1.1px);
+  background-size: 27px 27px;
+  mask-image: radial-gradient(
+    280px circle at var(--light-x, 65%) var(--light-y, 40%),
+    black,
+    transparent 85%
+  );
+  transition: opacity 0.4s;
+}
+.effects-active .hero:has(.hero-glow.visible) .hero-field {
+  opacity: 0.22;
+}
+.pond-ripples {
+  z-index: 1;
+  overflow: hidden;
+}
+.pond-ripple {
+  position: absolute;
+  display: block;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #e2bd8d88;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: pond-wave 1.8s cubic-bezier(0.12, 0.45, 0.3, 1) forwards;
+  box-shadow:
+    0 0 22px #e2bd8d10,
+    inset 0 0 20px #e2bd8d08;
+}
+.pond-ripple::before,
+.pond-ripple::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #e2bd8d44;
+  border-radius: inherit;
+  inset: 11px;
+}
+.pond-ripple::after {
+  inset: 22px;
+  border-color: #d5e4b844;
+}
+@keyframes pond-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(7);
+    opacity: 0;
+  }
+}
+/* Liquid glass is still a readable, solid surface without backdrop-filter. */
+.portfolio .navbar {
+  overflow: hidden;
+}
+.portfolio .navbar > .nav-container {
+  position: relative;
+  z-index: 1;
+}
+.liquid-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    210px circle at var(--glass-x, 50%) var(--glass-y, 0%),
+    #ffffff1f,
+    transparent 75%
+  );
+  transition: opacity 0.3s;
+}
+.effects-active .navbar.glass-lit .liquid-sheen {
+  opacity: 1;
+}
+.portfolio.effects-active .navbar {
+  border-color: #dbe4c72e;
+  box-shadow:
+    inset 0 1px 0 #f4f6dd1c,
+    inset 0 -1px 0 #0003,
+    0 12px 35px #0003;
+}
+@supports (
+  (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))
+) {
+  .portfolio.effects-active .navbar {
+    background:
+      linear-gradient(115deg, #d8e0c30b, transparent 42%, #f4d7b908), #20231bd9;
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  }
+}
+/* Keep the existing mobile menu outside the navbar's rounded glass clipping. */
+@media (max-width: 768px) {
+  .portfolio .navbar {
+    overflow: visible;
+  }
+  .liquid-sheen {
+    border-radius: inherit;
+  }
+}
+.effects-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ffffff24;
+  border-radius: 30px;
+  padding: 8px 11px;
+  background: #24271e;
+  color: #c5cbb6;
+  font: inherit;
+  font-size: 8px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.effects-toggle[hidden] {
+  display: none;
+}
+.effects-toggle:hover {
+  border-color: #c9ad7d88;
+  color: #f1e3c9;
+}
+.effects-indicator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #7d8273;
+}
+.effects-toggle[aria-pressed="true"] .effects-indicator {
+  background: #b8cf96;
+  box-shadow: 0 0 8px #b8cf9640;
+}
+.effects-toggle:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.portfolio .hero-bottom {
+  align-items: center;
+  gap: 18px;
+}
+.photo-trail-pad {
+  position: relative;
+  flex: 0 0 205px;
+  height: 125px;
+  overflow: hidden;
+  border: 1px solid #b7c19826;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at center, #a7bc7610, transparent 75%), #ffffff02;
+  display: none;
+  contain: paint;
+}
+.photo-trail-base {
+  position: absolute;
+  inset: 18px 10px 24px;
+  pointer-events: none;
+}
+.photo-trail-base img {
+  position: absolute;
+  width: 100px;
+  height: 66px;
+  object-fit: cover;
+  border: 2px solid #d8daccb0;
+  border-radius: 4px;
+  box-shadow: 0 5px 20px #0006;
+}
+.photo-trail-base img:nth-child(1) {
+  left: 15px;
+  top: 3px;
+  transform: rotate(-12deg);
+}
+.photo-trail-base img:nth-child(2) {
+  left: 43px;
+  top: 0;
+  transform: rotate(3deg);
+}
+.photo-trail-base img:nth-child(3) {
+  left: 69px;
+  top: 5px;
+  transform: rotate(13deg);
+}
+.project-photo-trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.trail-snapshot {
+  position: absolute;
+  left: var(--trail-x);
+  top: var(--trail-y);
+  width: 100px;
+  height: 66px;
+  border: 2px solid #f5e1ba;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px #0005;
+  animation: photo-drift 1.15s ease-out forwards;
+}
+@keyframes photo-drift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -42%) rotate(var(--trail-angle)) scale(0.75);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--trail-angle)) scale(1);
+  }
+  65% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65%) rotate(var(--trail-angle)) scale(0.95);
+  }
+}
+.photo-trail-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 6px;
+  letter-spacing: 1.15px;
+  color: #babf9f;
+  opacity: 0;
+  pointer-events: none;
+}
+.effects-active .photo-trail-hint {
+  opacity: 1;
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .photo-trail-pad {
+    display: block;
+  }
+  .portfolio #projects .section-heading {
+    gap: 28px;
+  }
+  .portfolio #projects .section-heading > p {
+    max-width: 235px;
+  }
+}
+@media (max-width: 768px) {
+  .portfolio .hero-bottom {
+    flex-wrap: wrap;
+  }
+  .effects-toggle {
+    order: 3;
+    font-size: 9px;
+  }
+  .sunset-atmosphere {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunset-atmosphere,
+  .hero-field,
+  .pond-ripples,
+  .project-photo-trail,
+  .liquid-sheen {
+    display: none !important;
+  }
+  .effects-active .photo-trail-hint {
+    opacity: 0;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .hero-field,
+  .portfolio .hero-glow {
+    display: none;
+  }
+}
